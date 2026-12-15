@@ -203,6 +203,7 @@ footer strong{color:var(--paper-2)}
     <div class="billing"><span>Six for the title</span><span>Six for the toilet</span><span class="live" id="live"><i></i><span id="liveText" style="border:0;padding:0">Saved data</span></span></div>
   </header>
 
+  <div id="tabsAnchor"></div>
   <nav class="tabs" role="tablist" aria-label="Sections">
     <button role="tab" data-v="P" aria-selected="true">Championship</button>
     <button role="tab" data-v="T" aria-selected="false">Toilet Bowl</button>
@@ -257,7 +258,7 @@ const placeOf = (n, y) => y < CUR ? DATA.seasons[y].place[n] : pos(n);
 /* Fit a name into the width it has: condensed caps run about 0.42em a letter. */
 /* Split a handle at its capitals (StranraerCarny -> Stranraer / Carny) so it can sit on two lines. */
 function lines(n){
-  const parts = n.split(/(?<=[a-z])(?=[A-Z])/), out = [];
+  const parts = n.replace(/([a-z])([A-Z])/g, '$1|$2').split('|'), out = [];
   parts.forEach(p => { if (out.length && (out[out.length - 1] + p).length <= 8) out[out.length - 1] += p; else out.push(p); });
   return out;
 }
@@ -521,7 +522,8 @@ function renderCompare(){
 function setView(v){
   document.body.dataset.v = v;
   document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
-  const top = $('.tabs').offsetTop;
+  /* Measure from a static marker: Safari reports a stuck sticky element's offsetTop at its stuck position. */
+  const top = $('#tabsAnchor').getBoundingClientRect().top + window.scrollY;
   if (window.scrollY > top) window.scrollTo(0, top);
 }
 document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => setView(b.dataset.v)));
