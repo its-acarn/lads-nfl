@@ -2,216 +2,242 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="LadsLadsLads week 15 preview: every 2026 playoff and Toilet Bowl game, and the history behind it.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0A0907">
+<meta name="description" content="LadsLadsLads week 15 fight card: every 2026 playoff and Toilet Bowl game, with the tale of the tape and the history behind it.">
 <title>Bracket and Bowl</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
 <style>
+/* Fight night: one dark theme on purpose. */
 :root{
-  --ground:#EEF0EA; --surface:#FFFFFF; --surface-2:#E5E9E2; --surface-3:#DAE0D7;
-  --ink:#101A15; --ink-2:#3A4841; --muted:#5A6A61;
-  --rule:#D2D9D0; --rule-strong:#B3BFB4;
-  --gold:#B5620A; --gold-soft:#F3E2CA; --gold-ink:#7A3F00;
-  --bowl:#2B7A7F; --bowl-soft:#D3E9E8; --bowl-ink:#145155;
-  --a:#C2410C; --b:#2C6FB0;
-  --shadow:0 1px 0 rgba(16,26,21,.04),0 8px 24px -12px rgba(16,26,21,.18);
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --ground:#0B1310; --surface:#121D18; --surface-2:#18251F; --surface-3:#203029;
-    --ink:#E6ECE7; --ink-2:#BDC9C1; --muted:#8EA196;
-    --rule:#22332B; --rule-strong:#34483E;
-    --gold:#D9902C; --gold-soft:#342611; --gold-ink:#F2C27E;
-    --bowl:#4FB3B8; --bowl-soft:#10302F; --bowl-ink:#9ADADD;
-    --a:#F07A43; --b:#5B9FDB;
-    --shadow:0 1px 0 rgba(0,0,0,.2),0 10px 28px -14px rgba(0,0,0,.6);
-  }
-}
-:root[data-theme="dark"]{
-  --ground:#0B1310; --surface:#121D18; --surface-2:#18251F; --surface-3:#203029;
-  --ink:#E6ECE7; --ink-2:#BDC9C1; --muted:#8EA196;
-  --rule:#22332B; --rule-strong:#34483E;
-  --gold:#D9902C; --gold-soft:#342611; --gold-ink:#F2C27E;
-  --bowl:#4FB3B8; --bowl-soft:#10302F; --bowl-ink:#9ADADD;
-  --a:#F07A43; --b:#5B9FDB;
-  --shadow:0 1px 0 rgba(0,0,0,.2),0 10px 28px -14px rgba(0,0,0,.6);
+  --night:#0A0907; --night-2:#13110D; --card:#17140F; --card-2:#201C15; --line:#2E2920; --line-2:#433B2E;
+  --paper:#F3EAD8; --paper-2:#CFC3AC; --dim:#8F8571;
+  --gold:#F2B33D; --gold-2:#FFD77A; --gold-deep:#8A5A0B;
+  --bowl:#5FD3CB; --bowl-2:#A8F0EA; --bowl-deep:#1D6E6A;
+  --red:#FF5A3C; --blue:#57A6FF;
+  --cond:"Archivo","Arial Narrow",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0; background:var(--ground); color:var(--ink); font-family:"Newsreader",Georgia,serif; font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased}
-.wrap{max-width:1040px; margin:0 auto; padding:0 24px 96px}
-h1,h2,h3{font-family:"Archivo","Helvetica Neue",Arial,sans-serif; text-wrap:balance; margin:0}
-.num{font-family:"IBM Plex Mono",ui-monospace,monospace; font-variant-numeric:tabular-nums}
-.eyebrow{font-family:"IBM Plex Mono",monospace; font-size:11.5px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
+html{-webkit-text-size-adjust:100%; background:var(--night)}
+body{margin:0; color:var(--paper); font-family:"Newsreader",Georgia,serif; font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  background:radial-gradient(120% 60% at 50% -10%, rgba(242,179,61,.16), transparent 60%), var(--night)}
+body[data-v="T"]{background:radial-gradient(120% 60% at 50% -10%, rgba(95,211,203,.14), transparent 60%), var(--night)}
 button,select{font:inherit; color:inherit}
-:focus-visible{outline:2px solid var(--b); outline-offset:2px}
+:focus-visible{outline:2px solid var(--gold-2); outline-offset:2px}
+.wrap{max-width:760px; margin:0 auto; padding:0 16px 80px}
+.num{font-family:var(--mono); font-variant-numeric:tabular-nums}
 
-/* masthead */
-header.mast{padding:52px 0 30px}
-header.mast h1{font-size:clamp(46px,9vw,100px); font-weight:900; line-height:.88; letter-spacing:-.035em; text-transform:uppercase; margin-top:14px}
-header.mast h1 .g{color:var(--gold)} header.mast h1 .t{color:var(--bowl)}
-header.mast h1 .amp{font-family:"Newsreader",serif; font-style:italic; font-weight:400; text-transform:none; letter-spacing:0; font-size:.7em; color:var(--muted)}
-.standfirst{max-width:60ch; margin:20px 0 0; color:var(--ink-2); font-size:19px}
-.live{display:inline-flex; align-items:center; gap:8px; margin-top:18px}
-.live i{width:8px; height:8px; border-radius:50%; background:var(--muted)}
-.live.on i{background:#2FA56A; animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,165,106,.6)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
-@media (prefers-reduced-motion:reduce){.live.on i{animation:none}}
+/* ticker */
+.ticker{overflow:hidden; background:var(--gold); color:var(--night)}
+.ticker .track{display:flex; width:max-content; animation:tick 60s linear infinite}
+.ticker span{font-family:var(--mono); font-size:11.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; padding:7px 0; white-space:nowrap}
+.ticker span::after{content:"✦"; margin:0 18px; opacity:.6}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker .track{animation:none}.ticker{overflow-x:auto}}
+body[data-v="T"] .ticker{background:var(--bowl)}
 
-/* bracket overview */
-.brackets{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:8px}
-.bk{background:var(--surface); border:1px solid var(--rule); border-radius:6px; overflow:hidden; box-shadow:var(--shadow)}
-.bk-top{padding:12px 16px; display:flex; justify-content:space-between; align-items:baseline; gap:10px; border-bottom:1px solid var(--rule)}
-.bk.gold .bk-top{background:linear-gradient(90deg,var(--gold-soft),transparent)}
-.bk.bowl .bk-top{background:linear-gradient(90deg,var(--bowl-soft),transparent)}
-.bk-top h2{font-size:17px; font-weight:800; text-transform:uppercase}
-.bk.gold h2{color:var(--gold-ink)} .bk.bowl h2{color:var(--bowl-ink)}
-.bk-top small{font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--muted)}
-.rounds{display:grid; grid-template-columns:1.15fr 1fr .9fr}
-.round{padding:12px 10px; border-right:1px dashed var(--rule); display:flex; flex-direction:column; justify-content:space-around; gap:8px}
-.round:last-child{border-right:0}
-.round > .eyebrow{font-size:9.5px; text-align:center}
-a.mu{display:block; text-decoration:none; color:inherit; background:var(--surface-2); border:1px solid var(--rule); border-radius:5px; transition:transform .12s ease,border-color .12s ease}
-a.mu:hover{transform:translateY(-1px); border-color:var(--rule-strong)}
-.mu .side{display:flex; justify-content:space-between; gap:6px; padding:6px 8px; font-family:"Archivo",sans-serif; font-weight:700; font-size:12.5px; line-height:1.2}
-.mu .side + .side{border-top:1px solid var(--rule)}
-.mu .nm{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0}
-.mu .sc{font-family:"IBM Plex Mono",monospace; font-weight:500; font-size:11.5px; color:var(--muted)}
-.mu .lead .sc{color:var(--ink); font-weight:600}
-.mu .seed{font-family:"IBM Plex Mono",monospace; font-weight:500; font-size:10px; color:var(--muted); margin-right:5px}
-.mu.tbd{background:transparent; border-style:dashed; padding:7px 8px; font-family:"IBM Plex Mono",monospace; font-size:10.5px; color:var(--muted); line-height:1.35; pointer-events:none}
-.mu .tag{display:block; font-family:"IBM Plex Mono",monospace; font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; padding:5px 8px; border-top:1px solid var(--rule); color:var(--gold-ink); background:var(--surface)}
-.bk.bowl .mu .tag{color:var(--bowl-ink)}
+/* poster masthead */
+header.mast{padding:34px 0 22px; text-align:center}
+.presents{font-family:var(--mono); font-size:11px; letter-spacing:.32em; text-transform:uppercase; color:var(--dim)}
+.mast h1{margin:10px 0 0; font-family:var(--cond); font-weight:900; font-stretch:62%; text-transform:uppercase; line-height:.8}
+.mast h1 .l1,.mast h1 .l2{display:block; font-size:clamp(72px,24vw,150px); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 4px 0 rgba(0,0,0,.5))}
+.mast h1 .l1{background-image:linear-gradient(180deg,var(--gold-2) 0%,var(--gold) 55%,var(--gold-deep) 100%)}
+.mast h1 .l2{background-image:linear-gradient(180deg,var(--bowl-2) 0%,var(--bowl) 55%,var(--bowl-deep) 100%)}
+.mast h1 .amp{display:block; font-family:"Newsreader",serif; font-style:italic; font-weight:400; font-stretch:100%; text-transform:none; font-size:clamp(28px,8vw,48px); color:var(--paper-2); margin:4px 0 2px; line-height:1}
+.billing{display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-top:18px}
+.billing span{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; padding:6px 10px; border:1px solid var(--line-2); border-radius:2px; color:var(--paper-2)}
+.billing .live{display:inline-flex; align-items:center; gap:7px}
+.billing .live i{width:7px; height:7px; border-radius:50%; background:var(--dim)}
+.billing .live.on i{background:#3BE08A; box-shadow:0 0 10px #3BE08A}
 
-/* section headers */
-.part{padding:64px 0 0}
-.part-head{display:flex; align-items:baseline; gap:14px; border-bottom:2px solid var(--ink); padding-bottom:10px; margin-bottom:8px}
-.part-head h2{font-size:clamp(28px,4.4vw,44px); font-weight:900; letter-spacing:-.03em; text-transform:uppercase; line-height:1}
-.part.gold .part-head h2{color:var(--gold)} .part.bowl .part-head h2{color:var(--bowl)}
-.part-head p{margin:0; color:var(--muted); font-family:"IBM Plex Mono",monospace; font-size:12px}
+/* tabs */
+.tabs{position:sticky; top:0; z-index:40; display:flex; margin:0 -16px; padding:0 8px; background:rgba(10,9,7,.9); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+.tabs button{flex:1; background:none; border:0; border-bottom:3px solid transparent; padding:15px 4px 12px; font-family:var(--cond); font-stretch:75%; font-weight:800; font-size:16px; letter-spacing:.04em; text-transform:uppercase; color:var(--dim); cursor:pointer}
+.tabs button[aria-selected="true"][data-v="P"]{color:var(--gold); border-bottom-color:var(--gold)}
+.tabs button[aria-selected="true"][data-v="T"]{color:var(--bowl); border-bottom-color:var(--bowl)}
+.tabs button[aria-selected="true"][data-v="C"]{color:var(--paper); border-bottom-color:var(--paper)}
+[data-view]{display:none}
+body[data-v="P"] [data-view="P"], body[data-v="T"] [data-view="T"], body[data-v="C"] [data-view="C"]{display:block}
 
-/* game stories */
-.game{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:36px; padding:36px 0; border-bottom:1px solid var(--rule); scroll-margin-top:16px}
-.game:last-child{border-bottom:0}
-.game .eyebrow{display:block}
-.game h3{font-size:clamp(26px,3.6vw,36px); font-weight:800; letter-spacing:-.025em; line-height:1.05; margin:8px 0 6px}
-.game h3 .v{font-family:"Newsreader",serif; font-style:italic; font-weight:400; color:var(--muted); font-size:.75em; margin:0 .15em}
-.game .hook{font-family:"Archivo",sans-serif; font-weight:700; font-size:18px; letter-spacing:-.01em; margin:0 0 14px}
-.part.gold .hook{color:var(--gold-ink)} .part.bowl .hook{color:var(--bowl-ink)}
-.game p.body{margin:0 0 12px; color:var(--ink-2); max-width:58ch}
-.score{display:inline-flex; gap:10px; align-items:center; margin:0 0 14px; padding:6px 12px; border-radius:999px; background:var(--surface-2); font-family:"IBM Plex Mono",monospace; font-size:13px}
-.score b{font-weight:600}
-.side-col{display:flex; flex-direction:column; gap:12px}
-.tile{background:var(--surface); border:1px solid var(--rule); border-radius:6px; padding:14px 16px}
-.tile .k{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
-.tile .big{font-family:"Archivo",sans-serif; font-weight:900; font-size:34px; letter-spacing:-.03em; line-height:1.05; margin-top:2px}
-.part.gold .tile .big{color:var(--gold)} .part.bowl .tile .big{color:var(--bowl)}
-.tile .sub{font-size:14.5px; color:var(--ink-2)}
-.meets{list-style:none; margin:8px 0 0; padding:0; display:flex; flex-direction:column; gap:6px}
-.meets li{display:grid; grid-template-columns:auto 1fr auto; gap:10px; align-items:baseline; font-size:14.5px}
-.meets .yr{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--muted)}
-.meets .res{font-family:"IBM Plex Mono",monospace; font-size:12.5px; white-space:nowrap}
-.pill{display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:9.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; padding:2px 6px; border-radius:3px; margin-right:6px; vertical-align:1px}
-.pill.P{background:var(--gold-soft); color:var(--gold-ink)} .pill.T{background:var(--bowl-soft); color:var(--bowl-ink)} .pill.R{background:var(--surface-2); color:var(--muted)}
-.dual{display:grid; grid-template-columns:1fr; gap:12px}
-.linkbtn{background:none; border:0; padding:0; color:var(--b); font-family:"IBM Plex Mono",monospace; font-size:12px; cursor:pointer; text-decoration:underline; text-underline-offset:3px; text-align:left}
+/* view intro */
+.intro{padding:26px 0 6px}
+.intro h2{margin:0; font-family:var(--cond); font-stretch:62%; font-weight:900; text-transform:uppercase; font-size:56px; line-height:.85}
+.intro.P h2{color:var(--gold)} .intro.T h2{color:var(--bowl)}
+.intro p{margin:10px 0 0; color:var(--paper-2); font-size:16px; max-width:52ch}
 
-/* compare */
-.picker{display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:end; margin-top:22px}
-.pick{display:flex; flex-direction:column; gap:6px}
-.pick label{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase}
-.pick.a label{color:var(--a)} .pick.b label{color:var(--b); text-align:right}
-.pick select{appearance:none; -webkit-appearance:none; background:var(--surface); border:2px solid var(--rule); border-radius:5px; padding:10px 12px; font-family:"Archivo",sans-serif; font-weight:800; font-size:19px; width:100%; cursor:pointer}
-.pick.a select{border-color:color-mix(in srgb,var(--a) 55%,var(--rule))}
-.pick.b select{border-color:color-mix(in srgb,var(--b) 55%,var(--rule)); text-align:right; text-align-last:right}
-.swap{width:44px; height:44px; border-radius:50%; border:1px solid var(--rule-strong); background:var(--surface); cursor:pointer; font-size:18px}
-.cmp{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; margin-top:16px}
-.board{grid-column:1/-1; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:16px; padding:20px; background:var(--surface); border:1px solid var(--rule); border-radius:6px}
-.board .n{font-family:"Archivo",sans-serif; font-weight:900; font-size:clamp(56px,10vw,96px); line-height:.85; letter-spacing:-.05em; font-variant-numeric:tabular-nums}
-.board .na{text-align:right; color:var(--a)} .board .nb{color:var(--b)}
-.board .mid{text-align:center; font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--muted); line-height:1.6}
-.board .mid b{display:block; font-family:"Archivo",sans-serif; font-size:16px; color:var(--ink)}
-.splits{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:6px}
-.splits span{font-family:"IBM Plex Mono",monospace; font-size:11.5px; padding:3px 8px; border-radius:3px; background:var(--surface-2); color:var(--ink-2)}
-.panel{background:var(--surface); border:1px solid var(--rule); border-radius:6px; padding:16px}
-.panel h4{font-family:"Archivo",sans-serif; font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:.02em; margin:0 0 12px}
+/* bracket strip */
+.bracket{margin:18px -16px 0; padding:0 16px; display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding:0 16px; scrollbar-width:none}
+.bracket::-webkit-scrollbar{display:none}
+.rnd{flex:0 0 76%; max-width:300px; scroll-snap-align:start; display:flex; flex-direction:column; gap:8px}
+.rnd h4{margin:0 0 2px; font-family:var(--mono); font-weight:500; font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--dim)}
+.slot{display:block; text-decoration:none; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:3px; position:relative; overflow:hidden}
+a.slot::before{content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--gold)}
+.T a.slot::before{background:var(--bowl)}
+.slot .row{display:flex; justify-content:space-between; gap:8px; padding:8px 10px 8px 13px; font-family:var(--cond); font-stretch:75%; font-weight:800; font-size:17px; text-transform:uppercase; letter-spacing:.01em}
+.slot .row + .row{border-top:1px solid var(--line)}
+.slot .row .nm{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.slot .row small{font-family:var(--mono); font-weight:500; font-size:10px; color:var(--dim); margin-right:6px; letter-spacing:0}
+.slot .row .sc{font-family:var(--mono); font-weight:500; font-size:12px; color:var(--dim)}
+.slot .row.lead .sc{color:var(--paper)}
+.slot .tbd{padding:8px 10px 9px 13px; font-family:var(--mono); font-size:10.5px; color:var(--dim); line-height:1.35; border-top:1px solid var(--line)}
+.slot.ghost{background:transparent; border-style:dashed}
+.slot.ghost .tbd{border-top:0}
+.hint{font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; color:var(--dim); margin-top:8px}
+
+/* bout card */
+.bout{margin-top:34px; background:var(--card); border:1px solid var(--line); border-radius:4px; overflow:hidden; scroll-margin-top:60px}
+.bout-top{display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 14px; font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--night); background:var(--gold); font-weight:600}
+.T .bout-top{background:var(--bowl)}
+.poster{padding:22px 14px 18px; text-align:center}
+.P .poster{background:radial-gradient(circle at 50% 0%, rgba(242,179,61,.22), transparent 65%), radial-gradient(rgba(242,179,61,.16) 1px, transparent 1.4px) 0 0/7px 7px}
+.T .poster{background:radial-gradient(circle at 50% 0%, rgba(95,211,203,.2), transparent 65%),
+  repeating-linear-gradient(0deg, transparent 0 21px, rgba(95,211,203,.12) 21px 22px),
+  repeating-linear-gradient(90deg, transparent 0 21px, rgba(95,211,203,.12) 21px 22px)}
+.fighters{display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:6px}
+.fighter .seed{font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--paper-2)}
+.fighter .nm{display:block; font-family:var(--cond); font-stretch:62%; font-weight:900; text-transform:uppercase; line-height:.88; margin:4px 0 6px; text-shadow:0 3px 0 rgba(0,0,0,.55)}
+.fighter .rec{font-family:var(--mono); font-size:12px; color:var(--paper-2)}
+.fighter .live{display:block; font-family:var(--cond); font-stretch:75%; font-weight:900; font-size:30px; margin-top:6px}
+.fighter.ahead .live{color:var(--gold-2)} .T .fighter.ahead .live{color:var(--bowl-2)}
+.vs{font-family:var(--cond); font-stretch:62%; font-weight:900; font-style:italic; font-size:44px; line-height:1; color:var(--gold); transform:skew(-8deg); text-shadow:0 0 18px rgba(242,179,61,.45)}
+.T .vs{color:var(--bowl); text-shadow:0 0 18px rgba(95,211,203,.45)}
+.banner{display:inline-block; margin-top:18px; padding:7px 14px 8px; background:var(--paper); color:var(--night); transform:rotate(-1.5deg); font-family:var(--cond); font-stretch:75%; font-weight:900; font-size:19px; text-transform:uppercase; line-height:1.05; letter-spacing:.01em; box-shadow:4px 4px 0 var(--gold); max-width:100%}
+.T .banner{box-shadow:4px 4px 0 var(--bowl)}
+
+.tape{border-top:1px solid var(--line); padding:6px 14px 4px}
+.tape h5,.history h5,.opps-head h5,.panel h5{margin:10px 0 6px; font-family:var(--mono); font-weight:500; font-size:10px; letter-spacing:.24em; text-transform:uppercase; color:var(--dim)}
+.tape h5{text-align:center}
+.trow{display:grid; grid-template-columns:1fr 112px 1fr; align-items:center; padding:7px 0; border-bottom:1px dashed var(--line)}
+.trow:last-child{border-bottom:0}
+.trow .k{text-align:center; font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); line-height:1.25}
+.trow .va,.trow .vb{font-family:var(--cond); font-stretch:75%; font-weight:800; font-size:20px; color:var(--paper-2)}
+.trow .vb{text-align:right}
+.trow .win{color:var(--gold-2)} .T .trow .win{color:var(--bowl-2)}
+.trow .va.win::after{content:" ◂"; font-size:.7em} .trow .vb.win::before{content:"▸ "; font-size:.7em}
+
+.story{border-top:1px solid var(--line); padding:16px 14px 4px}
+.story p{margin:0 0 12px; color:var(--paper-2)}
+.story p:first-child::first-letter{font-family:var(--cond); font-stretch:62%; font-weight:900; float:left; font-size:58px; line-height:.8; margin:4px 8px 0 0; color:var(--gold)}
+.T .story p:first-child::first-letter{color:var(--bowl)}
+.bout:not(.open) .story p.extra{display:none}
+.more{background:none; border:1px solid var(--line-2); border-radius:999px; padding:9px 16px; font-family:var(--mono); font-size:12px; color:var(--paper-2); cursor:pointer; margin:0 0 12px}
+.bout.open .more{display:none}
+
+.history{border-top:1px solid var(--line); padding:4px 14px 14px}
+.meets{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px}
+.meets li{display:grid; grid-template-columns:38px minmax(0,1fr) auto; gap:8px; align-items:baseline; font-size:14.5px}
+.meets .yr{font-family:var(--mono); font-size:12px; color:var(--dim)}
+.meets .res{font-family:var(--mono); font-size:12px; white-space:nowrap; color:var(--paper-2)}
+.pill{display:inline-block; font-family:var(--mono); font-size:9.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; padding:2px 6px; border-radius:2px; margin-right:6px; vertical-align:1px}
+.pill.P{background:var(--gold); color:var(--night)} .pill.T{background:var(--bowl); color:var(--night)} .pill.R{background:var(--card-2); color:var(--dim)}
+.cta{display:block; width:100%; border:0; border-top:1px solid var(--line); background:var(--card-2); padding:15px; font-family:var(--cond); font-stretch:75%; font-weight:800; font-size:16px; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); cursor:pointer}
+.T .cta{color:var(--bowl)}
+.cta:hover{background:var(--line)}
+
+/* waiting card */
+.waiting .poster{padding:24px 14px 20px}
+.waiting .tag{font-family:var(--mono); font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--paper-2)}
+.opps-head{border-top:1px solid var(--line); padding:4px 14px 0}
+.opps-head p{margin:0; font-size:15px; color:var(--paper-2)}
+.opps{display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; padding:12px 14px 16px; scrollbar-width:none; align-items:flex-start}
+.opps::-webkit-scrollbar{display:none}
+.opp{flex:0 0 86%; max-width:340px; scroll-snap-align:center; background:var(--night-2); border:1px solid var(--line); border-radius:3px; padding:12px 12px 10px}
+.opp .if{font-family:var(--mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim)}
+.opp .who{font-family:var(--cond); font-stretch:62%; font-weight:900; text-transform:uppercase; font-size:34px; line-height:.95; margin:4px 0 2px; overflow-wrap:anywhere}
+.opp .ser{font-family:var(--mono); font-size:12px; color:var(--paper-2); margin-bottom:10px}
+.opp .ser b{color:var(--gold-2)} .T .opp .ser b{color:var(--bowl-2)}
+.linkish{background:none; border:0; padding:10px 0 2px; font-family:var(--mono); font-size:12px; color:var(--gold); text-decoration:underline; text-underline-offset:3px; cursor:pointer}
+.T .linkish{color:var(--bowl)}
+
+/* head to head */
+.picker{display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:8px; align-items:end; margin-top:18px}
+.pick label{display:block; font-family:var(--mono); font-size:10px; letter-spacing:.2em; text-transform:uppercase; margin-bottom:6px}
+.pick.a label{color:var(--red)} .pick.b label{color:var(--blue); text-align:right}
+.pick select{appearance:none; -webkit-appearance:none; width:100%; background:var(--card); border:2px solid var(--line-2); border-radius:3px; padding:11px 8px; font-family:var(--cond); font-stretch:62%; font-weight:900; font-size:17px; text-transform:uppercase; cursor:pointer}
+.pick.a select{border-color:var(--red)} .pick.b select{border-color:var(--blue); text-align:right; text-align-last:right}
+.swap{width:42px; height:42px; border-radius:50%; border:1px solid var(--line-2); background:var(--card); cursor:pointer; font-size:17px}
+.board{margin-top:14px; background:var(--card); border:1px solid var(--line); border-radius:4px; padding:18px 14px; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:10px}
+.board .n{font-family:var(--cond); font-stretch:62%; font-weight:900; font-size:96px; line-height:.8; font-variant-numeric:tabular-nums}
+.board .na{color:var(--red); text-align:right} .board .nb{color:var(--blue)}
+.board .mid{text-align:center; font-family:var(--mono); font-size:11px; color:var(--dim); line-height:1.6}
+.board .mid b{display:block; font-family:var(--cond); font-stretch:75%; font-weight:800; font-size:17px; text-transform:uppercase; color:var(--paper)}
+.splits{display:flex; gap:6px; flex-wrap:wrap; justify-content:center; margin-top:6px}
+.splits span{font-family:var(--mono); font-size:11px; padding:3px 8px; border-radius:2px; background:var(--card-2); color:var(--paper-2)}
+.panel{margin-top:14px; background:var(--card); border:1px solid var(--line); border-radius:4px; padding:4px 14px 14px}
+.C .trow .va.win{color:var(--red)} .C .trow .vb.win{color:var(--blue)}
 .chart svg{width:100%; height:auto; display:block}
-.leg{display:flex; gap:14px; font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--ink-2); margin-bottom:8px; flex-wrap:wrap}
-.leg i{width:14px; height:3px; border-radius:2px; display:inline-block; margin-right:6px; vertical-align:middle}
-.log{max-height:330px; overflow:auto}
+.leg{display:flex; gap:14px; font-family:var(--mono); font-size:11px; color:var(--paper-2); margin-bottom:8px; flex-wrap:wrap}
+.leg i{width:14px; height:3px; display:inline-block; margin-right:6px; vertical-align:middle}
+.log{max-height:340px; overflow:auto}
 table{border-collapse:collapse; width:100%; font-size:14px}
-th,td{text-align:left; padding:7px 10px; border-bottom:1px solid var(--rule); white-space:nowrap}
-thead th{position:sticky; top:0; font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:600; background:var(--surface)}
+th,td{text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); white-space:nowrap}
+thead th{position:sticky; top:0; background:var(--card); font-family:var(--mono); font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); font-weight:500}
 td.r,th.r{text-align:right}
-.wa{color:var(--a); font-weight:600} .wb{color:var(--b); font-weight:600}
+.wa{color:var(--red); font-weight:600} .wb{color:var(--blue); font-weight:600}
 
-footer{margin-top:72px; padding-top:18px; border-top:1px solid var(--rule); color:var(--muted); font-size:14px}
-footer p{margin:0 0 8px; max-width:80ch}
+footer{margin-top:56px; padding-top:16px; border-top:1px solid var(--line); color:var(--dim); font-size:14px}
+footer p{margin:0 0 8px}
+footer strong{color:var(--paper-2)}
 
-@media (max-width:860px){
-  .brackets{grid-template-columns:1fr}
-  .game{grid-template-columns:1fr; gap:20px}
-  .cmp{grid-template-columns:1fr}
-}
-@media (max-width:560px){
-  .wrap{padding:0 16px 72px}
-  .rounds{grid-template-columns:1fr}
-  .round{border-right:0; border-bottom:1px dashed var(--rule)}
-  .round:last-child{border-bottom:0}
-  .dual{grid-template-columns:1fr}
-  .picker{grid-template-columns:1fr}
-  .swap{justify-self:center; transform:rotate(90deg)}
-  .pick.b label{text-align:left} .pick.b select{text-align:left; text-align-last:left}
-  .board{grid-template-columns:1fr 1fr}
-  .board .mid{grid-column:1/-1; order:3}
-  .board .na{text-align:left} .board .nb{text-align:right}
+@media (min-width:700px){
+  .wrap{padding:0 24px 96px}
+  .tabs{margin:0 -24px; padding:0 16px}
+  .bracket{margin:18px 0 0; padding:0; overflow:visible}
+  .rnd{flex:1 1 0; max-width:none}
+  .hint{display:none}
+  .intro h2{font-size:72px}
+  .opp{flex-basis:46%}
 }
 </style>
 </head>
-<body>
+<body data-v="P">
+<div class="ticker" aria-hidden="true"><div class="track" id="ticker"></div></div>
 <div class="wrap">
   <header class="mast">
-    <div class="eyebrow">LadsLadsLads · Week 15 preview</div>
-    <h1><span class="g">The Bracket</span> <span class="amp">&amp;</span> <span class="t">The Bowl</span></h1>
-    <p class="standfirst">Six teams play for the title, and six play in the Toilet Bowl, where the lower score goes through and the last team left finishes 12th. Almost every game this year has been played before. This page covers each one.</p>
-    <div class="eyebrow live" id="live"><i></i><span id="liveText">Using saved data</span></div>
+    <div class="presents">LadsLadsLads presents · Week 15</div>
+    <h1><span class="l1">The Bracket</span><span class="amp">&amp;</span><span class="l2">The Bowl</span></h1>
+    <div class="billing"><span>Six for the title</span><span>Six for the toilet</span><span class="live" id="live"><i></i><span id="liveText" style="border:0;padding:0">Saved data</span></span></div>
   </header>
 
-  <div class="brackets">
-    <div class="bk gold"><div class="bk-top"><h2>Championship</h2><small>Higher score goes through</small></div><div class="rounds" id="bkP"></div></div>
-    <div class="bk bowl"><div class="bk-top"><h2>Toilet Bowl</h2><small>Lower score goes through</small></div><div class="rounds" id="bkT"></div></div>
-  </div>
+  <div id="tabsAnchor"></div>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" data-v="P" aria-selected="true">Championship</button>
+    <button role="tab" data-v="T" aria-selected="false">Toilet Bowl</button>
+    <button role="tab" data-v="C" aria-selected="false">Head to head</button>
+  </nav>
 
-  <section class="part gold" id="champ">
-    <div class="part-head"><h2>Championship</h2><p>Wildcard round · Week 15</p></div>
+  <section class="P" data-view="P">
+    <div class="intro P"><h2>The Title Card</h2><p>Six teams, three weeks, and the higher score goes through. The semis are reseeded, so the top seed gets the lowest seed left.</p></div>
+    <div class="bracket" id="bkP"></div><div class="hint">Swipe for the semis and final →</div>
     <div id="gamesP"></div>
   </section>
 
-  <section class="part bowl" id="bowl">
-    <div class="part-head"><h2>Toilet Bowl</h2><p>Round 1 · Week 15</p></div>
+  <section class="T" data-view="T">
+    <div class="intro T"><h2>The Undercard</h2><p>Six more teams, and here the lower score goes through. The last team standing finishes 12th.</p></div>
+    <div class="bracket" id="bkT"></div><div class="hint">Swipe for the semis and final →</div>
     <div id="gamesT"></div>
   </section>
 
-  <section class="part" id="compare">
-    <div class="part-head"><h2>Any two managers</h2><p>Every game since 2020</p></div>
+  <section class="C" data-view="C">
+    <div class="intro"><h2>Tale of the Tape</h2><p>Any two managers, every game since 2020: regular season, playoffs and Toilet Bowl.</p></div>
     <div class="picker">
-      <div class="pick a"><label for="selA">Manager</label><select id="selA"></select></div>
+      <div class="pick a"><label for="selA">Red corner</label><select id="selA"></select></div>
       <button class="swap" id="swap" aria-label="Swap managers">⇄</button>
-      <div class="pick b"><label for="selB">Manager</label><select id="selB"></select></div>
+      <div class="pick b"><label for="selB">Blue corner</label><select id="selB"></select></div>
     </div>
-    <div class="cmp">
-      <div class="board" id="board"></div>
-      <div class="panel chart"><h4>Where they finished</h4><div class="leg" id="leg"></div><div id="chart"></div></div>
-      <div class="panel"><h4>Every meeting</h4><div class="log" id="log"></div></div>
-    </div>
+    <div class="board" id="board"></div>
+    <div class="panel"><h5>Careers</h5><div id="careers"></div></div>
+    <div class="panel chart"><h5>Where they finished</h5><div class="leg" id="leg"></div><div id="chart"></div></div>
+    <div class="panel"><h5>Every meeting</h5><div class="log" id="log"></div></div>
   </section>
 
   <footer>
     <p><strong>About 2022.</strong> StewMill won that final 111.76 to 105.12 on the field. A commissioner override set StewMill's score to 69.0, so Sleeper gives the title to StranraerCarny. This page uses Sleeper's official scores, overrides included.</p>
-    <p>Data from the Sleeper API, 2020–2026. On load, the page fetches the latest 2026 bracket and scores, and uses data saved on 15 December 2026 if that fails. Numbers next to names are playoff seeds in the championship and regular-season positions in the Toilet Bowl. This year's semi-finals are reseeded: the top seed plays the lowest seed left.</p>
+    <p>Data from the Sleeper API, 2020–2026. The 2026 bracket and scores load live from Sleeper, with data saved on 15 December 2026 as a fallback. In the championship, numbers are playoff seeds; in the Toilet Bowl, they're regular-season positions.</p>
   </footer>
 </div>
 
@@ -227,7 +253,18 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const f2 = x => (+x).toFixed(2);
 const ord = n => { const s = ['th','st','nd','rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
 const pos = n => S26.stand.findIndex(r => r.n === n) + 1;
+const row26 = n => S26.stand.find(r => r.n === n);
 const placeOf = (n, y) => y < CUR ? DATA.seasons[y].place[n] : pos(n);
+/* Fit a name into the width it has: condensed caps run about 0.42em a letter. */
+/* Split a handle at its capitals (StranraerCarny -> Stranraer / Carny) so it can sit on two lines. */
+function lines(n){
+  const parts = n.replace(/([a-z])([A-Z])/g, '$1|$2').split('|'), out = [];
+  parts.forEach(p => { if (out.length && (out[out.length - 1] + p).length <= 8) out[out.length - 1] += p; else out.push(p); });
+  return out;
+}
+const fit = (n, w, max) => Math.max(16, Math.min(max, Math.floor(w / (0.5 * Math.max(...lines(n).map(l => l.length))))));
+const nameHTML = n => lines(n).map(esc).join('<br>');
+const pageW = () => Math.min(document.documentElement.clientWidth, 760);
 
 function meetings(x, y){
   return G.filter(g => (g.a === x && g.b === y) || (g.a === y && g.b === x))
@@ -235,13 +272,28 @@ function meetings(x, y){
     .sort((p, q) => p.s - q.s || p.w - q.w);
 }
 function rec(l){ let w = 0, l2 = 0; l.forEach(m => m.px > m.py ? w++ : m.px < m.py && l2++); return [w, l2]; }
+function career(n){
+  let pw = 0, pl = 0, w = 0, l = 0, pf = 0, gp = 0;
+  G.forEach(g => {
+    const me = g.a === n ? [g.pa, g.pb] : g.b === n ? [g.pb, g.pa] : null; if (!me) return;
+    pf += me[0]; gp++;
+    if (g.k === 'P' && g.s < CUR) me[0] > me[1] ? pw++ : pl++;
+  });
+  const done = YEARS.filter(y => y < CUR), c = {titles:[], lasts:[], bowls:[], apps:[]};
+  done.forEach(y => { const S = DATA.seasons[y];
+    if (S.place[n] === 1) c.titles.push(y); if (S.place[n] === 12) c.lasts.push(y);
+    if (S.inT.includes(n)) c.bowls.push(y); if (S.inP.includes(n)) c.apps.push(y); });
+  YEARS.forEach(y => { const r = DATA.seasons[y].stand.find(q => q.n === n); w += r.w; l += r.l; });
+  const fin = done.map(y => DATA.seasons[y].place[n]);
+  return {...c, pw, pl, w, l, ppg: pf / gp, avgf: fin.reduce((a, b) => a + b, 0) / fin.length};
+}
 
-/* ---------- the stories: one per game, written from the history ---------- */
+/* ---------- the stories ---------- */
 const STORY = {
   'Idler|StranraerCarny': {
     hook: 'The 2022 semi, again',
     body: [
-      'StranraerCarny won that semi 122.36–95.28 and went on to the title. They have won it in each of the last two years as well, so this is the first step towards three in a row. They’re 5–1 in playoff games, and they hold the league’s longest winning run at 12 games.',
+      'StranraerCarny won that semi 122.36–95.28 and went on to the title. They have won it in each of the last two years as well, so this is the first step towards three in a row. They’ve never lost a playoff game in Sleeper’s books (6–0, or 5–1 without the 2022 override), and they hold the league’s longest winning run at 12 games.',
       'Idler have been in three playoffs and are still waiting for a title, with a 2–4 record in playoff games. They lost both games to Stranraer this season, the second by 1.38 in week 12.'
     ]},
   'StewMill|yaks': {
@@ -266,63 +318,48 @@ const STORY = {
 const WAIT = {
   Teviejay: {
     hook: 'Stranraer knocked them out of the last two semis',
-    body: 'Teviejay finished last in 2020 and 2023 and posted the lower score in all five of their Toilet Bowl games. Since then they’ve finished 3rd, 3rd, and this year they’re 11–3, with 169 points more than anyone else. Both of those 3rd places came after semi-final defeats to StranraerCarny. Because the semis are reseeded this year, Teviejay can only meet them in the final. Before 2024 the best regular-season team never won the title. Since the bracket grew to six teams, it has won both times.'},
+    body: [
+      'Teviejay finished last in 2020 and 2023 and posted the lower score in all five of their Toilet Bowl games. Since then they’ve finished 3rd, 3rd, and this year they’re 11–3, with 169 points more than anyone else.',
+      'Both of those 3rd places came after semi-final defeats to StranraerCarny. Because the semis are reseeded this year, Teviejay can only meet them in the final. Before 2024 the best regular-season team never won the title. Since the bracket grew to six teams, it has won both times.'
+    ]},
   kerrzo: {
     hook: 'The 2020 champions, and 0–9 against StranraerCarny',
-    body: 'In 2020 kerrzo were the 4th-best regular-season team and beat yaks, the best, 141.82–90.14 in the semi on the way to the first title. The next year they finished last. They’ve played StranraerCarny nine times and lost all nine. If Stranraer beat Idler, that’s who kerrzo get in the semi.'},
+    body: [
+      'In 2020 kerrzo were the 4th-best regular-season team and beat yaks, the best, 141.82–90.14 in the semi on the way to the first title. The next year they finished last.',
+      'They’ve played StranraerCarny nine times and lost all nine. If Stranraer beat Idler, that’s who kerrzo get in the semi.'
+    ]},
   timscoular: {
     hook: 'From 2–12 to champions, and now back here',
-    body: 'timscoular went 2–12 in 2021 and won the title in 2023. They’re 4–10 this season, so they sit out round 1. Here the bye isn’t good news: it takes them closer to 12th.'},
+    body: ['timscoular went 2–12 in 2021 and won the title in 2023. They’re 4–10 this season, so they sit out round 1. Here the bye isn’t good news: it takes them closer to 12th.']},
   YerMan: {
     hook: 'Runners-up last year, unluckiest team this year',
-    body: 'YerMan reached the 2025 final and are 4–10 this season. Their scores were worth about two more wins than they got. They met dingledingle in the 2020 Toilet Bowl semi-final, when YerMan’s 98.80 to 137.28 sent them through.'}
+    body: ['YerMan reached the 2025 final and are 4–10 this season. Their scores were worth about two more wins than they got. They met dingledingle in the 2020 Toilet Bowl semi-final, when YerMan’s 98.80 to 137.28 sent them through.']}
 };
+const TICKER = [
+  'Week 15 · Wildcard weekend',
+  'StranraerCarny go for three in a row',
+  'StewMill v yaks: last year’s Toilet Bowl final',
+  'kerrzo are 0–9 against StranraerCarny',
+  'Teviejay: last in 2020 and 2023, top seed in 2026',
+  '2022 final: 111.76–105.12 on the field, 69.0 in the books',
+  '#JUSTICEFORSTEW',
+  'dingledingle: never top four, never bottom four',
+  'ritascoleslaw v TheFrenchman08: the 2022 Toilet Bowl final, again',
+];
+function storyFor(a, b){ return STORY[a + '|' + b] || STORY[b + '|' + a]; }
 
-/* ---------- bracket overview ---------- */
-function srcGame(kind, from){ if (!from) return null; const [wl, m] = Object.entries(from)[0]; return {wl, g:S26.brk[kind].find(x => x.m === m)}; }
-function tbdText(kind, from){
-  const s = srcGame(kind, from); if (!s || !s.g) return '';
-  const who = s.g.a && s.g.b ? `${s.g.a} / ${s.g.b}` : s.g.lab;
-  const word = kind === 'P' ? (s.wl === 'w' ? 'Winner' : 'Loser') : (s.wl === 'w' ? 'Lower score' : 'Higher score');
-  return `${word}: ${who}`;
-}
-function semiText(n){
-  const o = semiOpps(seed(n));
-  if (o.length === 1) return 'Plays ' + o[0].opp;
-  return (seed(n) === 1 ? 'Lowest' : 'Highest') + ' seed through: ' + o.map(x => x.opp).join(' / ');
-}
-function renderBracket(kind){
-  const el = kind === 'P' ? $('#bkP') : $('#bkT');
-  const names = kind === 'P' ? ['Wildcard','Semis','Final'] : ['Round 1','Semis','Final'];
-  el.innerHTML = [1,2,3].map(r => {
-    const rg = S26.brk[kind].filter(g => g.r === r && (r < 3 ? !g.p : g.p === 1));
-    return `<div class="round"><div class="eyebrow">${names[r - 1]} · Wk ${S26.pws + r - 1}</div>${rg.map(g => muHTML(kind, g)).join('')}</div>`;
-  }).join('');
-}
-function muHTML(kind, g){
-  if (!g.a && !g.b) return `<div class="mu tbd">${kind === 'P' ? 'Final' : 'Toilet Bowl final'}: semi-final ${kind === 'P' ? 'winners' : 'lower scores'}</div>`;
-  const live = (g.pa || g.pb);
-  const sd = (n, sc, other) => `<span class="side${live && sc > other ? ' lead' : ''}"><span class="nm"><span class="seed">${kind === 'P' ? seed(n) : pos(n)}</span>${esc(n)}</span><span class="sc">${live ? f2(sc) : ''}</span></span>`;
-  if (g.a && g.b){
-    const st = storyFor(g.a, g.b);
-    return `<a class="mu" href="#g-${kind}${g.m}">${sd(g.a, g.pa, g.pb)}${sd(g.b, g.pb, g.pa)}${st ? `<span class="tag">${esc(st.hook)}</span>` : ''}</a>`;
-  }
-  const n = g.a || g.b;
-  return `<a class="mu" href="#w-${esc(n)}">${sd(n, 0, 0)}<span class="side"><span class="nm" style="font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:10.5px;color:var(--muted);white-space:normal">${esc(kind === 'P' ? semiText(n) : tbdText(kind, g.aFrom || g.bFrom))}</span></span></a>`;
-}
-/* Championship seeds. Byes are seeds 1 and 2 (game 3 and game 4 in Sleeper's bracket); game 1 is 3 v 6 and
-   game 2 is 4 v 5, with the better regular-season record taking the higher seed. Semis are reseeded:
-   the top seed plays the lowest seed left. */
+/* ---------- seeds and reseeding (championship) ---------- */
+/* Byes are seeds 1 and 2 (games 3 and 4 in Sleeper's bracket). Game 1 is 3 v 6, game 2 is 4 v 5,
+   the better regular-season record taking the higher seed. The top seed plays the lowest seed left. */
 function seedMap(){
   const b = S26.brk.P, by = m => b.find(g => g.m === m) || {};
   const pair = g => [g.a, g.b].filter(Boolean).sort((x, y) => pos(x) - pos(y));
   const [s3, s6] = pair(by(1)), [s4, s5] = pair(by(2));
-  const s1 = by(3).a || by(3).b, s2 = by(4).a || by(4).b;
-  const m = {}; [s1, s2, s3, s4, s5, s6].forEach((n, i) => { if (n) m[n] = i + 1; }); return m;
+  const m = {}; [by(3).a || by(3).b, by(4).a || by(4).b, s3, s4, s5, s6].forEach((n, i) => { if (n) m[n] = i + 1; }); return m;
 }
 const seed = n => seedMap()[n];
+const num = (kind, n) => kind === 'P' ? seed(n) : pos(n);
 const winnersOf = m => { const g = S26.brk.P.find(x => x.m === m); if (!g) return []; if (g.done) return [g.pa > g.pb ? g.a : g.b]; return [g.a, g.b].filter(Boolean); };
-/* Every way round 1 can go, and who each bye team would face. */
 function semiOpps(byeSeed){
   const o1 = winnersOf(1), o2 = winnersOf(2), out = {};
   o1.forEach(w1 => o2.forEach(w2 => {
@@ -333,81 +370,117 @@ function semiOpps(byeSeed){
   return Object.entries(out).map(([opp, sc]) => {
     const a = [...new Set(sc.map(s => s[0]))], b = [...new Set(sc.map(s => s[1]))], c = [];
     if (a.length < o1.length) c.push(a[0]); if (b.length < o2.length) c.push(b[0]);
-    return {opp, cond: c.length ? 'If ' + c.join(' and ') + ' win' : ''};
+    return {opp, cond: c.length ? 'if ' + c.join(' and ') + ' win' : ''};
   });
 }
-function storyFor(a, b){ return STORY[a + '|' + b] || STORY[b + '|' + a]; }
-
-/* ---------- game sections ---------- */
-function meetList(ms, x, y, onlyBig){
-  const l = ms.filter(m => m.k !== 'R' || m.s === CUR);
-  if (!l.length) return '<div class="sub">No playoff or Toilet Bowl meetings, and they haven’t played this season.</div>';
-  return `<ul class="meets">${l.reverse().map(m => {
-    const w = m.px > m.py ? x : y;
-    return `<li><span class="yr">${m.s}</span><span><span class="pill ${m.k}">${m.k === 'R' ? 'Wk ' + m.w : m.k === 'T' ? 'Bowl' : 'Playoffs'}</span>${m.k === 'R' ? '' : esc(m.lab.replace('Toilet ', '').replace(/^./, c => c.toUpperCase())) + ' · '}${esc(w)}</span><span class="res">${f2(Math.max(m.px, m.py))}–${f2(Math.min(m.px, m.py))}</span></li>`; }).join('')}</ul>`;
+function srcGame(kind, from){ if (!from) return null; const [wl, m] = Object.entries(from)[0]; return {wl, g:S26.brk[kind].find(x => x.m === m)}; }
+function byeOpps(kind, g, n){
+  if (kind === 'P') return semiOpps(seed(n));
+  const s = srcGame(kind, g.aFrom || g.bFrom);
+  if (!s || !s.g) return [];
+  if (s.g.done) return [{opp: s.g.pa < s.g.pb ? s.g.a : s.g.b, cond:''}];
+  return [s.g.a, s.g.b].filter(Boolean).map(o => ({opp:o, cond:'if they have the lower score'}));
 }
-function gameHTML(kind, g){
-  const [x, y] = [g.a, g.b], st = storyFor(x, y) || {hook:'', body:[]};
-  const ms = meetings(x, y), [w, l] = rec(ms);
+
+/* ---------- bracket strip ---------- */
+function renderBracket(kind){
+  const names = kind === 'P' ? ['Wildcard','Semis','Final'] : ['Round 1','Semis','Final'];
+  $(kind === 'P' ? '#bkP' : '#bkT').innerHTML = [1,2,3].map(r => {
+    const rg = S26.brk[kind].filter(g => g.r === r && (r < 3 ? !g.p : g.p === 1));
+    return `<div class="rnd ${kind}"><h4>${names[r - 1]} · Wk ${S26.pws + r - 1}</h4>${rg.map(g => slotHTML(kind, g)).join('')}</div>`;
+  }).join('');
+}
+function slotHTML(kind, g){
+  if (!g.a && !g.b) return `<div class="slot ghost"><div class="tbd">${kind === 'P' ? 'Final: the two semi-final winners' : 'Toilet Bowl final: the two lower semi-final scores'}</div></div>`;
   const live = g.pa || g.pb;
-  const score = live ? `<div class="score">${g.done ? 'Final' : 'Live'} <b>${esc(x)} ${f2(g.pa)}</b>–<b>${f2(g.pb)} ${esc(y)}</b></div>` : '';
-  const leader = w > l ? `${esc(x)} lead` : l > w ? `${esc(y)} lead` : 'Level';
-  return `<article class="game" id="g-${kind}${g.m}">
-    <div><span class="eyebrow">${kind === 'P' ? `Wildcard · ${seed(x)} seed v ${seed(y)} seed` : `Toilet Bowl round 1 · ${ord(pos(x))} v ${ord(pos(y))}`}</span>
-      <h3>${esc(x)}<span class="v">v</span>${esc(y)}</h3>
-      <p class="hook">${esc(st.hook)}</p>${score}
-      ${st.body.map(p => `<p class="body">${esc(p)}</p>`).join('')}
+  const row = (n, sc, o) => `<div class="row${live && sc > o ? ' lead' : ''}"><span class="nm"><small>${num(kind, n)}</small>${esc(n)}</span><span class="sc">${live ? f2(sc) : ''}</span></div>`;
+  if (g.a && g.b) return `<a class="slot" href="#b-${kind}${g.m}">${row(g.a, g.pa, g.pb)}${row(g.b, g.pb, g.pa)}</a>`;
+  const n = g.a || g.b, o = byeOpps(kind, g, n);
+  const t = o.length === 1 ? 'v ' + o[0].opp : kind === 'P' ? (seed(n) === 1 ? 'v the lowest seed left' : 'v the highest seed left') : 'v the lower score: ' + o.map(x => x.opp).join(' / ');
+  return `<a class="slot" href="#w-${esc(n)}">${row(n, 0, 0)}<div class="tbd">${esc(t)}</div></a>`;
+}
+
+/* ---------- bout cards ---------- */
+function meetList(ms, x, y){
+  const l = ms.filter(m => m.k !== 'R' || m.s === CUR).reverse();
+  if (!l.length) return '<p style="margin:0;color:var(--dim);font-size:14.5px">Never met in the playoffs or the bowl, and not this season.</p>';
+  return `<ul class="meets">${l.map(m => { const w = m.px > m.py ? x : y;
+    const lab = m.k === 'R' ? '' : esc(m.lab.replace('Toilet ', '').replace(/^./, c => c.toUpperCase())) + ' · ';
+    return `<li><span class="yr">${m.s}</span><span><span class="pill ${m.k}">${m.k === 'R' ? 'Wk ' + m.w : m.k === 'T' ? 'Bowl' : 'Playoffs'}</span>${lab}${esc(w)}</span><span class="res">${f2(Math.max(m.px, m.py))}–${f2(Math.min(m.px, m.py))}</span></li>`; }).join('')}</ul>`;
+}
+function tapeRow(k, a, b, fmt = x => x, better = 'hi'){
+  const wa = !!better && (better === 'hi' ? a > b : a < b), wb = !!better && (better === 'hi' ? b > a : b < a);
+  return `<div class="trow"><span class="va${wa ? ' win' : ''}">${fmt(a, 'a')}</span><span class="k">${k}</span><span class="vb${wb ? ' win' : ''}">${fmt(b, 'b')}</span></div>`;
+}
+function fighter(kind, n, sc, other, live, w){
+  return `<div class="fighter${live && sc > other ? ' ahead' : ''}"><div class="seed">${kind === 'P' ? 'Seed ' + seed(n) : ord(pos(n))}</div>
+    <span class="nm" style="font-size:${fit(n, w, 54)}px">${nameHTML(n)}</span>
+    <div class="rec">${row26(n).w}–${row26(n).l} · ${Math.round(row26(n).pf)} pts</div>${live ? `<span class="live num">${f2(sc)}</span>` : ''}</div>`;
+}
+function boutHTML(kind, g, i){
+  const [x, y] = [g.a, g.b], st = storyFor(x, y) || {hook:'', body:[]};
+  const ms = meetings(x, y), [w, l] = rec(ms), now = rec(ms.filter(m => m.s === CUR && m.k === 'R'));
+  const A = career(x), B = career(y), live = !!(g.pa || g.pb), half = pageW() / 2 - 56;
+  const status = g.done ? 'Final' : live ? 'Live' : `Week ${S26.pws}`;
+  const pwl = (v, s) => s === 'a' ? `${A.pw}–${A.pl}` : `${B.pw}–${B.pl}`;
+  const tape = kind === 'P' ? [
+      tapeRow('Head to head', w, l),
+      tapeRow('This season', now[0], now[1]),
+      tapeRow('Titles', A.titles.length, B.titles.length),
+      tapeRow('Playoff W–L', A.pw - A.pl, B.pw - B.pl, pwl),
+      tapeRow('2026 points', row26(x).pf, row26(y).pf, v => Math.round(v)),
+    ] : [
+      tapeRow('Head to head', w, l),
+      tapeRow('This season', now[0], now[1]),
+      tapeRow('Toilet Bowls', A.bowls.length, B.bowls.length, v => v, null),
+      tapeRow('Last places', A.lasts.length, B.lasts.length, v => v, null),
+      tapeRow('2026 points', row26(x).pf, row26(y).pf, v => Math.round(v)),
+    ];
+  return `<article class="bout" id="b-${kind}${g.m}">
+    <div class="bout-top"><span>Bout ${i + 1} · ${kind === 'P' ? 'Wildcard' : 'Round 1'}</span><span>${status}</span></div>
+    <div class="poster">
+      <div class="fighters">${fighter(kind, x, g.pa, g.pb, live, half)}<div class="vs">vs</div>${fighter(kind, y, g.pb, g.pa, live, half)}</div>
+      <div class="banner">${esc(st.hook)}</div>
     </div>
-    <div class="side-col">
-      <div class="tile"><div class="k">All-time series</div><div class="big num">${w}–${l}</div><div class="sub">${leader} after ${ms.length} games</div></div>
-      <div class="tile"><div class="k">Meetings that mattered</div>${meetList(ms, x, y)}</div>
-      <button class="linkbtn" data-cmp="${esc(x)}|${esc(y)}">Every game between them ↓</button>
-    </div>
+    <div class="tape"><h5>Tale of the tape</h5>${tape.join('')}</div>
+    <div class="story">${st.body.map((p, j) => `<p class="${j ? 'extra' : ''}">${esc(p)}</p>`).join('')}${st.body.length > 1 ? '<button class="more">Read more</button>' : ''}</div>
+    <div class="history"><h5>Meetings that mattered</h5>${meetList(ms, x, y)}</div>
+    <button class="cta" data-cmp="${esc(x)}|${esc(y)}">Every game between them →</button>
   </article>`;
 }
 function waitHTML(kind, g){
-  const n = g.a || g.b, wt = WAIT[n] || {hook:'', body:''};
-  let opps, how;
-  if (kind === 'P'){
-    opps = semiOpps(seed(n));
-    how = opps.length === 1 ? `They play ${esc(opps[0].opp)}.` :
-      `The semis are reseeded, so ${seed(n) === 1 ? 'as top seed they play the lowest seed left' : 'they play the higher seed of the two round 1 winners'}. Who that is depends on round 1:`;
-  } else {
-    const s = srcGame(kind, g.aFrom || g.bFrom);
-    opps = (s && s.g ? [s.g.a, s.g.b].filter(Boolean) : []).map(o => ({opp:o, cond:''}));
-    how = `They play the lower score in ${opps.map(o => esc(o.opp)).join(' v ')}.`;
-  }
-  return `<article class="game" id="w-${esc(n)}">
-    <div><span class="eyebrow">${kind === 'P' ? `Bye to the semi-finals · ${seed(n)} seed` : `Bye to the Toilet Bowl semis · ${ord(pos(n))}`}</span>
-      <h3>${esc(n)}</h3>
-      <p class="hook">${esc(wt.hook)}</p>
-      <p class="body">${esc(wt.body)}</p>
-      <p class="body" style="color:var(--muted);font-size:15px">${how}</p>
-    </div>
-    <div class="side-col"><div class="dual">${opps.map(({opp:o, cond}) => { const ms = meetings(n, o), [w, l] = rec(ms);
-      return `<div class="tile"><div class="k">${esc(o)}${cond ? ' · ' + esc(cond.replace(/^If /, 'if ')) : ''}</div><div class="big num">${w}–${l}</div>${meetList(ms, n, o)}<p style="margin:10px 0 0"><button class="linkbtn" data-cmp="${esc(n)}|${esc(o)}">Compare ↓</button></p></div>`; }).join('')}</div></div>
+  const n = g.a || g.b, wt = WAIT[n] || {hook:'', body:[]}, opps = byeOpps(kind, g, n);
+  const intro = opps.length === 1 ? 'Confirmed.' : kind === 'P'
+    ? (seed(n) === 1 ? 'Top seed, so they get the lowest seed left after round 1. Swipe through the options.' : 'They get the higher seed of the two round 1 winners. Swipe through the options.')
+    : 'They play whoever has the lower score in round 1. Swipe through the options.';
+  return `<article class="bout waiting" id="w-${esc(n)}">
+    <div class="bout-top"><span>On a bye · ${kind === 'P' ? 'Seed ' + seed(n) : ord(pos(n))}</span><span>Week ${S26.pws + 1}</span></div>
+    <div class="poster"><div class="tag">Waiting in the wings</div>
+      <div class="fighter"><span class="nm" style="font-size:${fit(n, pageW() - 70, 92)}px">${nameHTML(n)}</span><div class="rec">${row26(n).w}–${row26(n).l} · ${Math.round(row26(n).pf)} pts</div></div>
+      <div class="banner">${esc(wt.hook)}</div></div>
+    <div class="story">${wt.body.map((p, j) => `<p class="${j ? 'extra' : ''}">${esc(p)}</p>`).join('')}${wt.body.length > 1 ? '<button class="more">Read more</button>' : ''}</div>
+    <div class="opps-head"><h5>Possible opponents</h5><p>${esc(intro)}</p></div>
+    <div class="opps">${opps.map(({opp, cond}) => { const ms = meetings(n, opp), [w, l] = rec(ms);
+      return `<div class="opp"><div class="if">${esc(cond || 'Confirmed')}</div><div class="who">${esc(opp)}</div><div class="ser">Series <b>${w}–${l}</b> from ${ms.length} games</div>${meetList(ms, n, opp)}<button class="linkish" data-cmp="${esc(n)}|${esc(opp)}">Every game →</button></div>`; }).join('')}</div>
   </article>`;
 }
 function renderGames(kind){
   const r1 = S26.brk[kind].filter(g => g.r === 1 && g.a && g.b);
   const byes = S26.brk[kind].filter(g => g.r === 2 && !g.p && (g.a || g.b) && !(g.a && g.b));
-  const el = kind === 'P' ? $('#gamesP') : $('#gamesT');
-  el.innerHTML = r1.map(g => gameHTML(kind, g)).join('') + byes.map(g => waitHTML(kind, g)).join('');
-  el.querySelectorAll('[data-cmp]').forEach(b => b.addEventListener('click', () => { const [x, y] = b.dataset.cmp.split('|'); setCompare(x, y, true); }));
+  $(kind === 'P' ? '#gamesP' : '#gamesT').innerHTML = r1.map((g, i) => boutHTML(kind, g, i)).join('') + byes.map(g => waitHTML(kind, g)).join('');
 }
 
-/* ---------- compare ---------- */
+/* ---------- head to head ---------- */
 let cA = 'Teviejay', cB = 'StranraerCarny';
 const selA = $('#selA'), selB = $('#selB');
 [selA, selB].forEach(s => s.innerHTML = M.map(n => `<option>${esc(n)}</option>`).join(''));
 selA.addEventListener('change', () => setCompare(selA.value, cB));
 selB.addEventListener('change', () => setCompare(cA, selB.value));
 $('#swap').addEventListener('click', () => setCompare(cB, cA));
-function setCompare(x, y, scroll){
+function setCompare(x, y, go){
   if (x === y) y = M.find(n => n !== x);
-  cA = x; cB = y; selA.value = x; selB.value = y;
-  renderCompare();
-  if (scroll) $('#compare').scrollIntoView();
+  cA = x; cB = y; selA.value = x; selB.value = y; renderCompare();
+  if (go) setView('C');
 }
 function renderCompare(){
   const ms = meetings(cA, cB), [w, l] = rec(ms);
@@ -417,23 +490,47 @@ function renderCompare(){
     for (let i = ms.length - 1; i >= 0 && (ms[i].px > ms[i].py) === lw; i--) c++;
     streak = `${lw ? cA : cB} won the last ${c > 1 ? c : 'one'}`; }
   $('#board').innerHTML = `<div class="n na">${w}</div><div class="mid">${ms.length} games<b>${w > l ? esc(cA) + ' lead' : l > w ? esc(cB) + ' lead' : 'All square'}</b>${esc(streak)}<div class="splits">${split('R')}${split('P')}${split('T')}</div></div><div class="n nb">${l}</div>`;
-  // finish chart
-  const W = 480, H = 230, L = 34, R = 12, T = 12, B = 28;
-  const x = i => L + i * (W - L - R) / (YEARS.length - 1), y = p => T + (p - 1) * (H - T - B) / 11;
+  const A = career(cA), B = career(cB);
+  $('#careers').innerHTML = [
+    tapeRow('Titles', A.titles.length, B.titles.length),
+    tapeRow('Playoff trips', A.apps.length, B.apps.length),
+    tapeRow('Playoff W–L', A.pw - A.pl, B.pw - B.pl, (v, s) => s === 'a' ? `${A.pw}–${A.pl}` : `${B.pw}–${B.pl}`),
+    tapeRow('Record', A.w / (A.w + A.l), B.w / (B.w + B.l), (v, s) => s === 'a' ? `${A.w}–${A.l}` : `${B.w}–${B.l}`),
+    tapeRow('Pts / game', A.ppg, B.ppg, v => v.toFixed(1)),
+    tapeRow('Avg finish', A.avgf, B.avgf, v => v.toFixed(1), 'lo'),
+    tapeRow('Toilet Bowls', A.bowls.length, B.bowls.length, v => v, 'lo'),
+    tapeRow('Last places', A.lasts.length, B.lasts.length, v => v, 'lo'),
+  ].join('');
+  const W = 480, H = 230, L = 34, R = 12, T = 12, Bm = 28;
+  const x = i => L + i * (W - L - R) / (YEARS.length - 1), y = p => T + (p - 1) * (H - T - Bm) / 11;
   let s = '';
-  [1, 6, 12].forEach(p => s += `<line x1="${L}" x2="${W - R}" y1="${y(p)}" y2="${y(p)}" stroke="var(--rule)" ${p === 6 ? 'stroke-dasharray="3 4"' : ''}/><text x="${L - 8}" y="${y(p) + 4}" text-anchor="end" font-family="IBM Plex Mono" font-size="10.5" fill="var(--muted)">${ord(p)}</text>`);
-  YEARS.forEach((yr, i) => s += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" font-family="IBM Plex Mono" font-size="10.5" fill="var(--muted)">'${String(yr).slice(2)}${yr === CUR ? '*' : ''}</text>`);
-  [[cA, 'var(--a)'], [cB, 'var(--b)']].forEach(([n, col]) => {
+  [1, 6, 12].forEach(p => s += `<line x1="${L}" x2="${W - R}" y1="${y(p)}" y2="${y(p)}" stroke="#2E2920" ${p === 6 ? 'stroke-dasharray="3 4"' : ''}/><text x="${L - 8}" y="${y(p) + 4}" text-anchor="end" font-family="IBM Plex Mono" font-size="11" fill="#8F8571">${ord(p)}</text>`);
+  YEARS.forEach((yr, i) => s += `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#8F8571">'${String(yr).slice(2)}${yr === CUR ? '*' : ''}</text>`);
+  [[cA, 'var(--red)'], [cB, 'var(--blue)']].forEach(([n, col]) => {
     const pts = YEARS.map((yr, i) => [x(i), y(placeOf(n, yr)), placeOf(n, yr), yr]);
     s += `<polyline fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round" points="${pts.slice(0, -1).map(p => p[0] + ',' + p[1]).join(' ')}"/>`;
     s += `<polyline fill="none" stroke="${col}" stroke-width="2.5" stroke-dasharray="4 4" points="${pts.slice(-2).map(p => p[0] + ',' + p[1]).join(' ')}"/>`;
-    pts.forEach(p => s += `<circle cx="${p[0]}" cy="${p[1]}" r="${p[2] === 1 ? 7 : 4.5}" fill="${p[2] === 1 ? col : 'var(--surface)'}" stroke="${col}" stroke-width="2.5"><title>${esc(n)} ${p[3]}: ${ord(p[2])}</title></circle>`);
+    pts.forEach(p => s += `<circle cx="${p[0]}" cy="${p[1]}" r="${p[2] === 1 ? 7 : 4.5}" fill="${p[2] === 1 ? col : '#17140F'}" stroke="${col}" stroke-width="2.5"><title>${esc(n)} ${p[3]}: ${ord(p[2])}</title></circle>`);
   });
   $('#chart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Final finish each season for ${esc(cA)} and ${esc(cB)}">${s}</svg>`;
-  $('#leg').innerHTML = `<span><i style="background:var(--a)"></i>${esc(cA)}</span><span><i style="background:var(--b)"></i>${esc(cB)}</span><span>Filled dot = title · '26* = position now</span>`;
+  $('#leg').innerHTML = `<span><i style="background:var(--red)"></i>${esc(cA)}</span><span><i style="background:var(--blue)"></i>${esc(cB)}</span><span>Filled = title · '26* = now</span>`;
   $('#log').innerHTML = `<table><thead><tr><th>Season</th><th>Game</th><th class="r">${esc(cA)}</th><th class="r">${esc(cB)}</th></tr></thead><tbody>${ms.slice().reverse().map(m =>
     `<tr><td class="num">${m.s}</td><td><span class="pill ${m.k}">${m.k === 'R' ? 'Wk ' + m.w : esc(m.lab.replace('Toilet ', m.k === 'T' ? 'Bowl ' : ''))}</span></td><td class="r num ${m.px > m.py ? 'wa' : ''}">${f2(m.px)}</td><td class="r num ${m.py > m.px ? 'wb' : ''}">${f2(m.py)}</td></tr>`).join('')}</tbody></table>`;
 }
+
+/* ---------- views ---------- */
+function setView(v){
+  document.body.dataset.v = v;
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
+  /* Measure from a static marker: Safari reports a stuck sticky element's offsetTop at its stuck position. */
+  const top = $('#tabsAnchor').getBoundingClientRect().top + window.scrollY;
+  if (window.scrollY > top) window.scrollTo(0, top);
+}
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => setView(b.dataset.v)));
+document.addEventListener('click', e => {
+  const m = e.target.closest('.more'); if (m) { m.closest('.bout').classList.add('open'); return; }
+  const c = e.target.closest('[data-cmp]'); if (c) { const [x, y] = c.dataset.cmp.split('|'); setCompare(x, y, true); }
+});
 
 /* ---------- live ---------- */
 async function refreshLive(){
@@ -452,12 +549,17 @@ async function refreshLive(){
     S26.brk.P = conv(wb, 'P'); S26.brk.T = conv(lb, 'T');
     G = G.filter(g => !(g.s === CUR && g.k !== 'R'));
     ['P','T'].forEach(k => S26.brk[k].forEach(g => { if (g.done && g.a && g.b) G.push({s:CUR, w:g.wk, k, lab:g.lab, a:g.a, b:g.b, pa:g.pa, pb:g.pb}); }));
-    $('#live').classList.add('on'); $('#liveText').textContent = 'Live from Sleeper';
+    $('#live').classList.add('on'); $('#liveText').textContent = 'Live';
     renderAll();
-  } catch (e) { $('#liveText').textContent = 'Couldn’t reach Sleeper. Using saved data.'; }
+  } catch (e) { $('#liveText').textContent = 'Saved data'; }
 }
 
-function renderAll(){ renderBracket('P'); renderBracket('T'); renderGames('P'); renderGames('T'); renderCompare(); }
+function renderAll(){
+  const open = [...document.querySelectorAll('.bout.open')].map(b => b.id);
+  renderBracket('P'); renderBracket('T'); renderGames('P'); renderGames('T'); renderCompare();
+  open.forEach(id => { const b = document.getElementById(id); if (b) b.classList.add('open'); });
+}
+$('#ticker').innerHTML = [...TICKER, ...TICKER].map(t => `<span>${esc(t)}</span>`).join('');
 selA.value = cA; selB.value = cB;
 renderAll();
 refreshLive();
