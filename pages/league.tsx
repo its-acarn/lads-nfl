@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 import { Badge, Button, Heading, HStack, Spinner, Tag, TagLabel, Text, VStack } from '@chakra-ui/react'
 import router from 'next/router'
-import { selectLeagueDetails, selectRosters } from '../redux/leagueDetailsSlice'
+import { selectLeagueDetails, selectLeagueName, selectLeagueSeason, selectRosters } from '../redux/leagueDetailsSlice'
 import { getSeasonMatchupsByRosterId } from '../helpers/getSeasonMatchupsByRosterId'
 import { getTotalSeasonPointsByPosition } from '../helpers/getTotalSeasonPointsByPosition'
 import GridExample from '../components/league/table'
 import { getStandings, RosterStanding } from '../helpers/getStandings'
 import { Position } from '../types/Position'
 import useStartup from '../helpers/hooks/useStartup'
+import { lastRegularSeasonWeek } from '../helpers/league/season'
 import useStandings from '../helpers/hooks/useStandings'
 import { Bungee_Shade } from 'next/font/google'
 import { bungeeShade } from './_app'
@@ -54,6 +55,8 @@ const League = () => {
   const leagueDetails = useSelector(selectLeagueDetails)
   const lastFetchedWeek = useSelector(selectLastFetchedWeek)
   const rosters = useSelector(selectRosters)
+  const leagueName = useSelector(selectLeagueName)
+  const leagueSeason = useSelector(selectLeagueSeason)
   const [seasonMatchups, setSeasonMatchups] = useState<any>(null)
   const standings = useStandings(seasonMatchups)
   const [colData, setColData] = useState<any>([])
@@ -197,7 +200,7 @@ const League = () => {
         </Text>
         <HStack w={'100%'} justify={'space-between'}>
           <Badge color={'black'} bg={'gold'} fontSize={'2xs'}>
-            LadsLadsLads 2024
+            {leagueName} {leagueSeason}
           </Badge>
         </HStack>
       </VStack>
@@ -238,7 +241,7 @@ const League = () => {
         color={'lightgrey'}
         fontWeight={200}
         textAlign={'center'}>
-        Last updated: Week {lastFetchedWeek}
+        Regular season through week {lastRegularSeasonWeek(lastFetchedWeek + 1, leagueDetails[0]?.playoffWeekStart)}
       </Text>
     </VStack>
   )
