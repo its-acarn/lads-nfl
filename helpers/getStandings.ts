@@ -1,6 +1,7 @@
 import { Position } from '../types/Position'
 import { findNFLPlayerWithId } from './findNFLPlayerWithId'
 import store from '../redux/store'
+import { lastRegularSeasonWeek } from './league/season'
 
 export type RosterStanding = {
   roster_id: number
@@ -35,6 +36,8 @@ type WeeklyPoints = {
 const numOfLeagueTeams = 12
 
 export function getStandings(seasonMatchups: any) {
+  const state = store.getState()
+  const lastWeek = lastRegularSeasonWeek(state.nflState.week, state.leagueDetails.leagueDetails[0]?.playoffWeekStart)
   // const seasonMatchups = await getSeasonMatchups(ladsLeagueId2024)
   // loop weeks
   const standings: RosterStanding[] = []
@@ -74,7 +77,7 @@ export function getStandings(seasonMatchups: any) {
 
   seasonMatchups.forEach((week: any, weekIndex: number) => {
     const oneBasedWeekIndex = weekIndex + 1
-    if (oneBasedWeekIndex > store.getState().nflState.week - 1) {
+    if (oneBasedWeekIndex > lastWeek) {
       return
     }
 
@@ -117,7 +120,7 @@ export function getStandings(seasonMatchups: any) {
 
   seasonMatchups.forEach((week: any, weekIndex: number) => {
     const oneBasedWeekIndex = weekIndex + 1
-    if (oneBasedWeekIndex > store.getState().nflState.week - 1) {
+    if (oneBasedWeekIndex > lastWeek) {
       return
     }
 

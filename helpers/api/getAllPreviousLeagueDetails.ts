@@ -13,6 +13,7 @@ async function callLeagueDetails(leagueId: string, array: LeagueDetails[]) {
         numOfTeams: data.total_rosters,
         status: data.status,
         draftId: data.draft_id,
+        playoffWeekStart: data.settings?.playoff_week_start,
       }
 
       array.push(obj)

@@ -4,5 +4,6 @@ export type LeagueDetails = {
   leagueId: string,
   numOfTeams: number,
   status: string,
-  draftId: string
+  draftId: string,
+  playoffWeekStart?: number
 }
