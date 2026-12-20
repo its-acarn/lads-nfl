@@ -1,249 +1,221 @@
-import { useEffect, useState } from 'react'
-import { useSelector } from 'react-redux'
-import { Badge, Button, Heading, HStack, Spinner, Tag, TagLabel, Text, VStack } from '@chakra-ui/react'
-import router from 'next/router'
-import { selectLeagueDetails, selectLeagueName, selectLeagueSeason, selectRosters } from '../redux/leagueDetailsSlice'
-import { getSeasonMatchupsByRosterId } from '../helpers/getSeasonMatchupsByRosterId'
-import { getTotalSeasonPointsByPosition } from '../helpers/getTotalSeasonPointsByPosition'
-import GridExample from '../components/league/table'
-import { getStandings, RosterStanding } from '../helpers/getStandings'
-import { Position } from '../types/Position'
+import { useEffect, useMemo, useState } from 'react'
+import { useRouter } from 'next/router'
+import Head from 'next/head'
+import { ladsLeagueId2026 } from '../config/config'
+import { listSeasons, loadRawSeason, SeasonRef } from '../helpers/noKickers/load'
+import { compareSeason, lastRegularWeek, playBrackets, regularSeasonTable, toSeasonData } from '../helpers/noKickers/season'
+import type { ComparisonRow, Mode, SeasonData } from '../helpers/noKickers/types'
+import { StandingsTable } from '../components/noKickers/StandingsTable'
+import { BracketView } from '../components/noKickers/BracketView'
+import { SlopeChart } from '../components/noKickers/SlopeChart'
+import { display, sans } from '../components/noKickers/fonts'
+import s from '../components/noKickers/noKickers.module.css'
 import useStartup from '../helpers/hooks/useStartup'
-import { lastRegularSeasonWeek } from '../helpers/league/season'
-import useStandings from '../helpers/hooks/useStandings'
-import { Bungee_Shade } from 'next/font/google'
-import { bungeeShade } from './_app'
-import { selectLastFetchedWeek } from '../redux/statusSlice'
 
-const NoKickerCell = (props: any) => {
-  const rosters = useSelector(selectRosters)
-  const rosterId = rosters.find((r: any) => r.team_name === props.data.teamName).roster_id
-  const standing: RosterStanding = props.context.find((r: any) => r.roster_id === rosterId)
-  const noKickersRankDifference = standing.rank - standing.noKickers.rank
+// The newest LadsLadsLads season; every earlier one is found from here.
+const ROOT_LEAGUE_ID = ladsLeagueId2026
+const VIEWS = ['table', 'playoffs', 'toilet-bowl'] as const
+type View = (typeof VIEWS)[number]
+const VIEW_LABEL: Record<View, string> = { table: 'Table', playoffs: 'Playoffs', 'toilet-bowl': 'Toilet Bowl' }
 
+function ModeSwitch({ value, onChange }: { value: Mode; onChange: (m: Mode) => void }) {
   return (
-    <HStack justify={'center'}>
-      <Text size="md" color={'white'}>
-        {props.value}
-      </Text>
-      {noKickersRankDifference !== 0 && (
-        <Text size={'xs'} color={noKickersRankDifference > 0 ? 'green' : 'red'}>
-          {noKickersRankDifference > 0 ? `▲${noKickersRankDifference}` : `▼${noKickersRankDifference * -1}`}
-        </Text>
-      )}
-    </HStack>
+    <div className={s.segSmall} role="tablist">
+      {(['noKickers', 'real'] as Mode[]).map((m) => (
+        <button key={m} role="tab" data-mode={m} aria-selected={value === m} onClick={() => onChange(m)}>
+          {m === 'noKickers' ? 'No kickers' : 'Real'}
+        </button>
+      ))}
+    </div>
   )
 }
 
-const KickersCell = (props: any) => {
-  const rosters = useSelector(selectRosters)
-  const rosterId = rosters.find((r: any) => r.team_name === props.data.teamName).roster_id
-  const standing: RosterStanding = props.context.find((r: any) => r.roster_id === rosterId)
+// The cards are half the screen wide; shrink long names to fit on one line.
+function fitName(name: string) {
+  return `min(30px, calc((50vw - 46px) / ${(name.length * 0.5).toFixed(2)}))`
+}
 
+function Verdicts({ rows }: { rows: ComparisonRow[] }) {
+  const find = (k: 'real' | 'noKickers', f: string) => rows.find((r) => r[k].finish === f)
+  const card = (kind: 'champ' | 'bowl', label: string, finish: string, undecidedLabel: string, seedRank: number) => {
+    const nk = find('noKickers', finish)
+    const real = find('real', finish)
+    // Before the brackets finish, show who tops (or props up) the no-kicker table.
+    const seed = rows.find((r) => r.noKickers.rank === seedRank)
+    const shown = nk ?? seed
+    const same = nk && real && nk.team.rosterId === real.team.rosterId
+    return (
+      <div className={`${s.verdict} ${s[kind]}`}>
+        <div className={s.verdictLabel}>{nk ? label : undecidedLabel}</div>
+        <div className={s.verdictName} style={{ fontSize: fitName(shown?.team.manager ?? '') }}>
+          {shown?.team.manager}
+        </div>
+        <div className={s.verdictReal}>
+          {same ? (
+            <span className={s.same}>Same as real life</span>
+          ) : real ? (
+            <span>
+              Really <b>{real.team.manager}</b>
+            </span>
+          ) : (
+            <span>Playoffs still being played</span>
+          )}
+        </div>
+      </div>
+    )
+  }
   return (
-    <HStack justify={'center'}>
-      <Text size="md" color={'white'}>
-        {props.value}
-      </Text>
-      <p style={{ fontSize: '9px', marginLeft: '4px', color: 'grey' }}>(#{standing.rank})</p>
-    </HStack>
+    <div className={s.verdicts}>
+      {card('champ', 'Champion without kickers', 'Champion', 'Top seed without kickers', 1)}
+      {card('bowl', 'Last place without kickers', 'Toilet Bowl', 'Bottom without kickers', rows.length)}
+    </div>
   )
 }
 
 const League = () => {
-  const { startupLoading } = useStartup()
-  const leagueDetails = useSelector(selectLeagueDetails)
-  const lastFetchedWeek = useSelector(selectLastFetchedWeek)
-  const rosters = useSelector(selectRosters)
-  const leagueName = useSelector(selectLeagueName)
-  const leagueSeason = useSelector(selectLeagueSeason)
-  const [seasonMatchups, setSeasonMatchups] = useState<any>(null)
-  const standings = useStandings(seasonMatchups)
-  const [colData, setColData] = useState<any>([])
-  const [tableRowData, setTableRowData] = useState<any>([])
+  // This page loads its own data. Age, Weight, Trades and Teams read the shared
+  // store that useStartup fills, and send visitors here when it is empty, so keep
+  // filling it.
+  useStartup()
+  const router = useRouter()
+  const [seasons, setSeasons] = useState<SeasonRef[]>([])
+  const [selected, setSelected] = useState<string>('')
+  const [data, setData] = useState<SeasonData | null>(null)
+  const [error, setError] = useState<string>('')
+  const [loading, setLoading] = useState(true)
+  const [sortBy, setSortBy] = useState<Mode>('noKickers')
+  const [bracketMode, setBracketMode] = useState<Mode>('noKickers')
 
   useEffect(() => {
-    if (startupLoading) return
-    if (leagueDetails.length === 0) {
-      router.push('/')
-    } else {
-      const seasonMatchupsItem = localStorage.getItem('seasonMatchups')
-      if (seasonMatchupsItem) {
-        setSeasonMatchups(JSON.parse(seasonMatchupsItem))
-      } else {
-        router.push('/')
-      }
-    }
-  }, [startupLoading])
-
-  useEffect(() => {
-    if (standings) {
-      setTableRowData([])
-
-      standings.map((s: RosterStanding, i) => {
-        const teamName = rosters.find((r: any) => r.roster_id === s.roster_id).team_name
-        const record = `${s.wins}-${s.losses}`
-        const noKickerRecord = `${s.noKickers.wins}-${s.noKickers.losses}`
-        const noDefRecord = `${s.noDefs.wins}-${s.noDefs.losses}`
-        const noKickerOrDefRecord = `${s.noKickersOrDefs.wins}-${s.noKickersOrDefs.losses}`
-
-        const tableRow = {
-          rank: i + 1,
-          teamName,
-          record,
-          noKickerRecord,
-        }
-
-        setTableRowData((tableRows: any[]) => [...tableRows, tableRow])
+    listSeasons(ROOT_LEAGUE_ID)
+      .then((list) => {
+        setSeasons(list)
+        const fromUrl = typeof router.query.season === 'string' ? router.query.season : ''
+        setSelected(list.some((x) => x.season === fromUrl) ? fromUrl : list[0]?.season ?? '')
       })
-
-      const colHeaders = [
-        { headerName: '', field: 'rank', flex: 0.2 },
-        {
-          headerName: 'Team',
-          field: 'teamName',
-          flex: 1.6,
-          wrapText: true,
-          cellStyle: { textAlign: 'left', fontSize: '11px' },
-          headerClass: 'left-aligned-group-header',
-        },
-        {
-          headerName: 'Record',
-          field: 'record',
-          flex: 0.8,
-          cellRenderer: KickersCell,
-          cellStyle: { textAlign: 'center', fontSize: '11px' },
-        },
-        {
-          headerName: 'No Kickers Record',
-          field: 'noKickerRecord',
-          flex: 0.8,
-          cellRenderer: NoKickerCell,
-          cellStyle: { textAlign: 'center', fontSize: '11px' },
-        },
-      ]
-
-      setColData(colHeaders)
-
-      // set col defs
-      // set table row data
-    }
-  }, [standings])
+      .catch((e) => {
+        setError(e.message)
+        setLoading(false)
+      })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [router.isReady])
 
   useEffect(() => {
-    // if (seasonMatchups) {
-    //   setKPointsArray([])
-    //   for (let i = 1; i <= 12; i++) {
-    //     const sm = getSeasonMatchupsByRosterId(seasonMatchups, i)
-    //     const tp = getTotalSeasonPointsByPosition(sm, Position.K)
-    //     const managerName = rosters.find((r: any) => r.roster_id === i).display_name
-    //     const teamName = rosters.find((r: any) => r.roster_id === i).team_name
-    //     const obj = { managerName, teamName, kickerPoints: tp }
-
-    //     setKPointsArray((pointsArray: any[]) => [...pointsArray, obj])
-    //   }
-
-    //   setDefPointsArray([])
-    //   for (let i = 1; i <= 12; i++) {
-    //     const sm = getSeasonMatchupsByRosterId(seasonMatchups, i)
-    //     const tp = getTotalSeasonPointsByPosition(sm, Position.DEF)
-    //     const managerName = rosters.find((r: any) => r.roster_id === i).display_name
-    //     const teamName = rosters.find((r: any) => r.roster_id === i).team_name
-    //     const obj = { managerName, teamName, defPoints: tp }
-
-    //     setDefPointsArray((pointsArray: any[]) => [...pointsArray, obj])
-    //   }
-    if (seasonMatchups) {
-      const standings = getStandings(seasonMatchups)
+    const ref = seasons.find((x) => x.season === selected)
+    if (!ref) return
+    let cancelled = false
+    setLoading(true)
+    setError('')
+    loadRawSeason(ref.leagueId)
+      .then((raw) => !cancelled && setData(toSeasonData(raw)))
+      .catch((e) => !cancelled && setError(e.message))
+      .finally(() => !cancelled && setLoading(false))
+    return () => {
+      cancelled = true
     }
-  }, [seasonMatchups])
+  }, [selected, seasons])
 
-  // useEffect(() => {
-  //   if (kPointsArray.length === 12) {
-  //     const rows: any[] = []
-  //     kPointsArray.map((tp: any) => {
-  //       const obj = {
-  //         managerName: tp.managerName,
-  //         teamName: tp.teamName,
-  //         kickerPoints: tp.kickerPoints,
-  //       }
-  //       rows.push(obj)
-  //     })
-  //     setTableRows(rows)
-  //   }
-  // }, [kPointsArray])
-
-  // useEffect(() => {
-  //   if (defPointsArray.length === 12) {
-  //     const rows: any[] = kPointsArray
-  //     kPointsArray.map((tp: any, i: number) => {
-  //       tp.defPoints = defPointsArray[i].defPoints
-  //     })
-  //     setTableRows(rows)
-  //   }
-  // }, [defPointsArray])
-
-  if (tableRowData.length === 0) {
-    return (
-      <VStack flex={1} bg={'primary'} justify={'center'} align={'center'} minH={'90vh'}>
-        <Spinner size={'xl'} color={'quinary'} />
-        <Text color={'quinary'}>Loading...</Text>
-      </VStack>
-    )
+  const viewParam = typeof router.query.view === 'string' ? router.query.view : ''
+  const view: View = (VIEWS as readonly string[]).includes(viewParam) ? (viewParam as View) : 'table'
+  const setQuery = (q: Record<string, string>) =>
+    router.replace({ pathname: router.pathname, query: { ...router.query, ...q } }, undefined, { shallow: true, scroll: false })
+  const pick = (season: string) => {
+    setSelected(season)
+    setQuery({ season })
   }
 
-  return (
-    <VStack bg={'primary'} flex={1} minH={'100vh'} p={2} width={'100vw'} align={'flex-start'}>
-      <VStack pl={8} w={'100%'} pb={'2'} align={'flex-start'}>
-        <Text fontSize={'32px'} pt={1} color={'white'} className={bungeeShade.className} textAlign={'left'}>
-          No Kickers League
-        </Text>
-        <HStack w={'100%'} justify={'space-between'}>
-          <Badge color={'black'} bg={'gold'} fontSize={'2xs'}>
-            {leagueName} {leagueSeason}
-          </Badge>
-        </HStack>
-      </VStack>
+  const model = useMemo(() => {
+    if (!data) return null
+    const rows = compareSeason(data)
+    return {
+      rows,
+      brackets: { real: playBrackets(data, 'real'), noKickers: playBrackets(data, 'noKickers') },
+      rankOf: {
+        real: new Map(regularSeasonTable(data, 'real').map((r) => [r.rosterId, r.rank])),
+        noKickers: new Map(rows.map((r) => [r.team.rosterId, r.noKickers.rank])),
+      },
+    }
+  }, [data])
 
-      {/* <Text fontSize={'13px'} pb={'4'} color={'grey'} fontWeight={200} textAlign={'left'}>
-        LadsLadsLads
-      </Text> */}
-      {/* <HStack
-        w={'100%'}
-        py={2}
-        overflowX={'scroll'}
-        sx={{
-          '::-webkit-scrollbar': {
-            display: 'none',
-          },
-        }}>
-        <HStack>
-          <Button onClick={() => router.push('/')} colorScheme={'green'} rounded="full" size={'xs'}>
-            No Kicker Standings
-          </Button>
-          <Button onClick={() => router.push('/')} colorScheme={'green'} rounded="full" size={'xs'}>
-            No DEF Standings
-          </Button>
-          <Button onClick={() => router.push('/')} colorScheme={'green'} rounded="full" size={'xs'}>
-            Best Kicker Pickers
-          </Button>
-          <Button onClick={() => router.push('/')} colorScheme={'green'} rounded="full" size={'xs'}>
-            Best DEF
-          </Button>
-        </HStack>
-      </HStack> */}
-      <GridExample tableData={{ cols: colData, rows: tableRowData, context: standings }} />
-      <Text
-        w={'100%'}
-        justifySelf={'center'}
-        my={2}
-        fontSize={'9px'}
-        color={'lightgrey'}
-        fontWeight={200}
-        textAlign={'center'}>
-        Regular season through week {lastRegularSeasonWeek(lastFetchedWeek + 1, leagueDetails[0]?.playoffWeekStart)}
-      </Text>
-    </VStack>
+  const regWeeks = data ? lastRegularWeek(data) : 0
+  const regTotal = data ? data.playoffWeekStart - 1 : 0
+  const kind = view === 'playoffs' ? 'winners' : 'losers'
+
+  return (
+    <div className={`${s.page} ${display.variable} ${sans.variable}`}>
+      <Head>
+        <title>No Kickers League</title>
+        <meta name="theme-color" content="#f2f3ef" />
+      </Head>
+      <div className={s.wrap}>
+        <header className={s.masthead}>
+          <h1 className={s.title}>No Kickers League</h1>
+          <p className={s.lede}>
+            Every LadsLadsLads season replayed with the kicker&rsquo;s points taken off every score. Same teams, same weeks, different winners.
+          </p>
+        </header>
+
+        <div className={s.seasons} role="tablist" aria-label="Season">
+          {seasons.map((x) => (
+            <button key={x.season} className={s.season} role="tab" aria-selected={x.season === selected} onClick={() => pick(x.season)}>
+              {x.season}
+            </button>
+          ))}
+        </div>
+
+        {error && <p className={s.error}>Couldn&rsquo;t load the league from Sleeper: {error}. Refresh the page to try again.</p>}
+
+        {loading && !error && (
+          <div className={s.loading}>
+            <span className={s.spinner} />
+            Loading {selected || 'the league'} from Sleeper
+          </div>
+        )}
+
+        {!loading && data && model && (
+          <>
+            <p className={s.status}>
+              {regWeeks < regTotal
+                ? `${data.season} so far: week ${regWeeks} of a ${regTotal}-week regular season.`
+                : `${data.season}: ${regTotal}-week regular season, then ${data.playoffTeams}-team playoffs.`}
+            </p>
+
+            <Verdicts rows={model.rows} />
+
+            <nav className={s.tabs}>
+              <div className={s.seg} role="tablist">
+                {VIEWS.map((v) => (
+                  <button key={v} role="tab" aria-selected={view === v} onClick={() => setQuery({ view: v })}>
+                    {VIEW_LABEL[v]}
+                  </button>
+                ))}
+              </div>
+            </nav>
+
+            {view === 'table' ? (
+              <>
+                <h2 className={s.h2}>The table, rewritten</h2>
+                <p className={s.sub}>Each line joins a team&rsquo;s real finish to its finish without kickers. Tap one to follow it.</p>
+                <SlopeChart rows={model.rows} playoffTeams={data.playoffTeams} />
+                <div className={s.toolbar}>
+                  <span className={s.toolbarNote}>Rank by</span>
+                  <ModeSwitch value={sortBy} onChange={setSortBy} />
+                </div>
+                <StandingsTable rows={model.rows} playoffTeams={data.playoffTeams} sortBy={sortBy} />
+              </>
+            ) : (
+              <>
+                <div className={s.toolbar}>
+                  <span className={s.toolbarNote}>{bracketMode === 'noKickers' ? 'Seeded and scored without kickers' : 'As it really happened'}</span>
+                  <ModeSwitch value={bracketMode} onChange={setBracketMode} />
+                </div>
+                <BracketView games={model.brackets[bracketMode][kind]} teams={data.teams} rankOf={model.rankOf[bracketMode]} kind={kind} />
+              </>
+            )}
+          </>
+        )}
+      </div>
+    </div>
   )
 }
 
