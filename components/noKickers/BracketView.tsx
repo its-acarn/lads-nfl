@@ -1,8 +1,10 @@
-import { Box, HStack, Text, VStack } from '@chakra-ui/react'
 import type { BracketGame, Team } from '../../helpers/noKickers/types'
+import s from './noKickers.module.css'
 
-const PLACE_WINNERS: Record<number, string> = { 1: 'Final', 3: 'Third place', 5: 'Fifth place', 7: 'Seventh place' }
-const PLACE_LOSERS: Record<number, string> = { 1: 'Toilet Bowl final', 3: 'Consolation', 5: 'Consolation', 7: 'Consolation' }
+const PLACE: Record<'winners' | 'losers', Record<number, string>> = {
+  winners: { 1: 'Final', 3: 'Third place', 5: 'Fifth place', 7: 'Seventh place' },
+  losers: { 1: 'Toilet Bowl final', 3: 'Consolation', 5: 'Consolation', 7: 'Consolation' },
+}
 
 function roundName(r: number, rounds: number) {
   const fromEnd = rounds - r
@@ -20,74 +22,56 @@ export function BracketView({
   rankOf: Map<number, number>
   kind: 'winners' | 'losers'
 }) {
-  if (games.length === 0) return <Text color="#888" px={3}>No bracket on Sleeper for this season.</Text>
+  if (games.length === 0) return <p className={s.empty}>Sleeper has no bracket for this season.</p>
   const rounds = Math.max(...games.map((g) => g.r))
-  const byRound = Array.from({ length: rounds }, (_, i) => games.filter((g) => g.r === i + 1).sort((a, b) => (a.p ?? 0) - (b.p ?? 0) || a.m - b.m))
   return (
-    <Box w="100%">
+    <div>
       {kind === 'losers' && (
-        <Text fontSize="xs" color="#888" px={3} pb={2}>
-          The lower score moves on. Lose the final and you&rsquo;re the Toilet Bowl champion: last place.
-        </Text>
+        <p className={s.bowlNote}>In the Toilet Bowl the lower score goes through. Lose the final and you finish last.</p>
       )}
-      <Box
-        display="flex"
-        alignItems="flex-start"
-        gap={3}
-        overflowX="auto"
-        pb={3}
-        sx={{
-          paddingInline: '12px',
-          scrollPaddingInline: '12px',
-          scrollSnapType: 'x mandatory',
-          WebkitOverflowScrolling: 'touch',
-          '&::-webkit-scrollbar': { display: 'none' },
-          '&::after': { content: '""', flex: '0 0 1px' },
-        }}
-      >
-        {byRound.map((round, i) => (
-          <VStack key={i} minW="78%" maxW="300px" flexShrink={0} align="stretch" spacing={2.5} sx={{ scrollSnapAlign: 'start' }}>
-            <Text fontSize="10px" color="#888" textTransform="uppercase" letterSpacing=".1em">
-              {roundName(i + 1, rounds)} &middot; Week {round[0]?.week}
-            </Text>
-            {round.map((g) => (
-              <GameCard key={g.m} game={g} teams={teams} rankOf={rankOf} kind={kind} />
-            ))}
-          </VStack>
-        ))}
-      </Box>
-    </Box>
+      {Array.from({ length: rounds }, (_, i) => {
+        const round = games.filter((g) => g.r === i + 1).sort((a, b) => (a.p ?? 0) - (b.p ?? 0) || a.m - b.m)
+        return (
+          <section key={i} className={s.round}>
+            <div className={s.roundHead}>
+              <span className={s.roundName}>{roundName(i + 1, rounds)}</span>
+              <span className={s.roundWeek}>Week {round[0]?.week}</span>
+            </div>
+            <div className={s.games}>
+              {round.map((g) => (
+                <Game key={g.m} game={g} teams={teams} rankOf={rankOf} kind={kind} />
+              ))}
+            </div>
+          </section>
+        )
+      })}
+    </div>
   )
 }
 
-function GameCard({ game, teams, rankOf, kind }: { game: BracketGame; teams: Team[]; rankOf: Map<number, number>; kind: 'winners' | 'losers' }) {
-  const label = game.p != null ? (kind === 'winners' ? PLACE_WINNERS : PLACE_LOSERS)[game.p] : null
-  const isFinal = game.p === 1
-  const accent = kind === 'winners' ? '#E8C547' : '#B07A4F'
+function Game({ game, teams, rankOf, kind }: { game: BracketGame; teams: Team[]; rankOf: Map<number, number>; kind: 'winners' | 'losers' }) {
+  const label = game.p != null ? PLACE[kind][game.p] : null
+  const final = game.p === 1
+  const cls = final ? (kind === 'winners' ? s.gameFinal : s.gameBowlFinal) : s.game
   return (
-    <Box bg="#121212" border="1px solid" borderColor={isFinal ? accent : '#262626'} rounded="lg" overflow="hidden">
+    <div className={cls}>
       {(label || game.status !== 'final') && (
-        <HStack justify="space-between" px={3} pt={2}>
-          <Text fontSize="10px" fontWeight={700} color={isFinal ? accent : '#888'} textTransform="uppercase" letterSpacing=".08em">
-            {label || ''}
-          </Text>
-          {game.status === 'live' && (
-            <Text fontSize="10px" fontWeight={700} color="#4ADE80" textTransform="uppercase">
-              Live
-            </Text>
-          )}
-          {game.status === 'upcoming' && (
-            <Text fontSize="10px" color="#777" textTransform="uppercase">
-              To play
-            </Text>
-          )}
-        </HStack>
+        <div className={s.gameTop}>
+          <span>{label}</span>
+          {game.status === 'live' && <span className={s.live}>Live</span>}
+          {game.status === 'upcoming' && <span className={s.toPlay}>To play</span>}
+        </div>
       )}
       <Side id={game.t1} score={game.s1} game={game} teams={teams} rankOf={rankOf} kind={kind} />
-      <Box borderTop="1px solid #222" />
       <Side id={game.t2} score={game.s2} game={game} teams={teams} rankOf={rankOf} kind={kind} />
-    </Box>
+    </div>
   )
+}
+
+function tagFor(game: BracketGame, kind: 'winners' | 'losers'): string {
+  if (game.p === 1) return kind === 'winners' ? 'Champion' : 'Last place'
+  if (game.p == null) return 'Through'
+  return kind === 'winners' ? 'Wins' : ''
 }
 
 function Side({
@@ -106,28 +90,32 @@ function Side({
   kind: 'winners' | 'losers'
 }) {
   const team = id != null ? teams.find((t) => t.rosterId === id) : undefined
-  const moves = game.advances != null && game.advances === id
+  const through = game.advances != null && game.advances === id
   const out = game.eliminated != null && game.eliminated === id
-  const champ = game.p === 1 && moves
+  const tag = through ? tagFor(game, kind) : ''
   return (
-    <HStack px={3} py={2.5} spacing={2.5} opacity={out ? 0.5 : 1}>
-      <Text w="22px" fontSize="xs" color="#777" fontWeight={700}>
-        {id != null ? `#${rankOf.get(id) ?? ''}` : ''}
-      </Text>
-      <VStack flex={1} minW={0} align="flex-start" spacing={0}>
-        <Text color={team ? 'white' : '#666'} fontWeight={moves ? 800 : 500} fontSize="sm" noOfLines={1}>
+    <div className={out ? s.sideOut : s.side}>
+      <span className={s.seed} title="Seed">
+        {id != null ? rankOf.get(id) : ''}
+      </span>
+      <span style={{ minWidth: 0 }}>
+        <div className={s.sideName} style={{ color: team ? undefined : 'var(--muted)' }}>
           {team?.name ?? 'To be decided'}
-        </Text>
+        </div>
         {team && (
-          <Text fontSize="xs" color="#777" noOfLines={1}>
+          <div className={s.sideManager}>
             {team.manager}
-            {champ ? (kind === 'winners' ? ' · champion' : ' · Toilet Bowl champion') : ''}
-          </Text>
+            {tag && (
+              <span className={s.moves} style={{ color: kind === 'winners' ? 'var(--up)' : 'var(--bowl)' }}>
+                {tag}
+              </span>
+            )}
+          </div>
         )}
-      </VStack>
-      <Text color={moves ? 'white' : '#aaa'} fontWeight={moves ? 800 : 500} fontSize="md" sx={{ fontVariantNumeric: 'tabular-nums' }}>
+      </span>
+      <span className={s.score} style={{ color: through ? 'var(--ink)' : 'var(--muted)' }}>
         {score != null ? score.toFixed(2) : '–'}
-      </Text>
-    </HStack>
+      </span>
+    </div>
   )
 }
