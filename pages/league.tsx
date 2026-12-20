@@ -8,6 +8,7 @@ import { compareSeason, lastRegularWeek, playBrackets, regularSeasonTable, toSea
 import type { ComparisonRow, Mode, SeasonData } from '../helpers/noKickers/types'
 import { StandingsTable, FinishTag } from '../components/noKickers/StandingsTable'
 import { BracketView } from '../components/noKickers/BracketView'
+import useStartup from '../helpers/hooks/useStartup'
 
 // The newest LadsLadsLads season; every earlier one is found from here.
 const ROOT_LEAGUE_ID = ladsLeagueId2026
@@ -101,6 +102,10 @@ function ordinal(n: number) {
 }
 
 const League = () => {
+  // This page loads its own data. Age, Weight, Trades and Teams read the shared
+  // store that useStartup fills, and send visitors here when it is empty, so keep
+  // filling it.
+  useStartup()
   const router = useRouter()
   const [seasons, setSeasons] = useState<SeasonRef[]>([])
   const [selected, setSelected] = useState<string>('')
