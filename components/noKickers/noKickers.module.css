@@ -870,3 +870,86 @@
   color: var(--ink);
   line-height: 1;
 }
+
+/* Kicker pickers */
+.chipsSmall {
+  padding-bottom: 10px;
+}
+.chipsSmall .season {
+  font-size: 16px;
+  height: 36px;
+  min-width: 60px;
+  border-radius: 10px;
+}
+.h3 {
+  font-family: var(--nk-display), sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  text-transform: uppercase;
+  margin: 22px 0 10px;
+}
+.pickHead,
+.pickRow {
+  display: grid;
+  grid-template-columns: 22px 1fr 50px 36px 26px;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 14px;
+}
+.pickHead {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  padding-bottom: 2px;
+}
+.pickHead span,
+.pickRow > span:nth-child(n + 3) {
+  text-align: center;
+}
+.pickRow {
+  border-top: 1px solid var(--line);
+}
+.pickHead + .pickRow {
+  border-top: 0;
+}
+.pickPos {
+  font-family: var(--nk-display), sans-serif;
+  font-weight: 900;
+  font-size: 20px;
+  color: var(--muted);
+  text-align: center;
+}
+.pickBar {
+  display: block;
+  height: 5px;
+  margin-top: 5px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+.pickBar i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--nk);
+}
+.pickAvg {
+  font-family: var(--nk-display), sans-serif;
+  font-weight: 900;
+  font-size: 24px;
+  line-height: 1;
+}
+.pickNum {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.linkButton {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--nk);
+  cursor: pointer;
+}
