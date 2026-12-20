@@ -30,6 +30,7 @@ export function toSeasonData(raw: RawSeason): SeasonData {
         rosterId: r.roster_id,
         name: u?.team_name || u?.display_name || `Team ${r.roster_id}`,
         manager: u?.display_name || '',
+        userId: r.owner_id || `roster-${r.roster_id}`,
       }
     }),
     weeks: raw.matchups.map((week) =>

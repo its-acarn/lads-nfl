@@ -85,6 +85,7 @@
   font-weight: 800;
   font-size: 20px;
   min-width: 72px;
+  padding: 0 14px;
   height: 44px;
   border-radius: 12px;
   border: 1.5px solid var(--line);
@@ -638,4 +639,234 @@
   to {
     transform: rotate(360deg);
   }
+}
+
+/* All time */
+.bigStat {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-items: center;
+  background: var(--nk);
+  color: #fff;
+  border-radius: 20px;
+  padding: 16px 18px;
+  margin-bottom: 28px;
+}
+.bigNumber {
+  font-family: var(--nk-display), sans-serif;
+  font-weight: 900;
+  font-size: 72px;
+  line-height: 0.85;
+}
+.bigLine {
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.2;
+}
+.bigSub {
+  font-size: 13px;
+  opacity: 0.85;
+  margin-top: 4px;
+}
+.barsCard {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 14px 14px 10px;
+  margin-bottom: 30px;
+}
+.barsAxis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0 38px 8px 120px;
+}
+.barsAxis span:first-child {
+  color: var(--down);
+}
+.barsAxis span:last-child {
+  color: var(--up);
+  text-align: right;
+}
+.barRow {
+  display: grid;
+  grid-template-columns: 112px 1fr 30px;
+  gap: 8px;
+  align-items: center;
+  height: 30px;
+}
+.barName {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.barTrack {
+  display: grid;
+  grid-template-columns: 1fr 2px 1fr;
+  height: 14px;
+  align-items: stretch;
+}
+.barHalf {
+  display: flex;
+}
+.barHalf:first-child {
+  justify-content: flex-end;
+}
+.barMid {
+  background: var(--line);
+}
+.barNeg,
+.barPos {
+  display: block;
+  height: 100%;
+}
+.barNeg {
+  background: var(--down);
+  border-radius: 4px 0 0 4px;
+}
+.barPos {
+  background: var(--up);
+  border-radius: 0 4px 4px 0;
+}
+.barValue {
+  font-family: var(--nk-display), sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.barsNote {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 10px 0 2px;
+}
+.trophyHead,
+.trophyRow {
+  display: grid;
+  grid-template-columns: 1fr 70px 96px;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 14px;
+}
+.trophyHead {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  padding-bottom: 4px;
+}
+.trophyHead span,
+.trophyRow > span:not(:first-child) {
+  text-align: center;
+}
+.trophyRow {
+  border-top: 1px solid var(--line);
+}
+.swap {
+  display: inline-flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--nk-display), sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+}
+.swapReal {
+  color: var(--ink);
+}
+.swapArrow {
+  font-size: 14px;
+  color: var(--muted);
+}
+.tidbits {
+  display: grid;
+  gap: 10px;
+}
+.tidbit {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+.tidbitTitle {
+  font-family: var(--nk-display), sans-serif;
+  font-weight: 800;
+  font-size: 19px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.tidbitBody {
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.tidbitBody b {
+  color: var(--ink);
+}
+.tidbitNk {
+  color: var(--nk);
+  font-weight: 600;
+  margin-top: 2px;
+}
+.seasonRow {
+  display: grid;
+  grid-template-columns: 62px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  padding: 12px 14px;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.seasonRow:first-child {
+  border-top: 0;
+}
+.seasonRow:focus-visible {
+  outline: 3px solid var(--nk);
+  outline-offset: -3px;
+}
+.seasonYear {
+  font-family: var(--nk-display), sans-serif;
+  font-weight: 900;
+  font-size: 26px;
+}
+.seasonFact {
+  font-size: 14px;
+  line-height: 1.4;
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  margin: 2px 0;
+}
+.factLabel {
+  color: var(--muted);
+  font-size: 12px;
+  padding-top: 2px;
+}
+.strike {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.nkText {
+  color: var(--nk);
+}
+.muted {
+  color: var(--muted);
+}
+.seasonFlips {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 11px;
+  color: var(--muted);
+}
+.seasonFlips b {
+  font-family: var(--nk-display), sans-serif;
+  font-size: 22px;
+  color: var(--ink);
+  line-height: 1;
 }

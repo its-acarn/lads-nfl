@@ -8,12 +8,15 @@ import type { ComparisonRow, Mode, SeasonData } from '../helpers/noKickers/types
 import { StandingsTable } from '../components/noKickers/StandingsTable'
 import { BracketView } from '../components/noKickers/BracketView'
 import { SlopeChart } from '../components/noKickers/SlopeChart'
+import { AllTimeView } from '../components/noKickers/AllTimeView'
+import { allTime, AllTime } from '../helpers/noKickers/history'
 import { display, sans } from '../components/noKickers/fonts'
 import s from '../components/noKickers/noKickers.module.css'
 import useStartup from '../helpers/hooks/useStartup'
 
 // The newest LadsLadsLads season; every earlier one is found from here.
 const ROOT_LEAGUE_ID = ladsLeagueId2026
+const ALL = 'all'
 const VIEWS = ['table', 'playoffs', 'toilet-bowl'] as const
 type View = (typeof VIEWS)[number]
 const VIEW_LABEL: Record<View, string> = { table: 'Table', playoffs: 'Playoffs', 'toilet-bowl': 'Toilet Bowl' }
@@ -81,6 +84,7 @@ const League = () => {
   const [seasons, setSeasons] = useState<SeasonRef[]>([])
   const [selected, setSelected] = useState<string>('')
   const [data, setData] = useState<SeasonData | null>(null)
+  const [history, setHistory] = useState<AllTime | null>(null)
   const [error, setError] = useState<string>('')
   const [loading, setLoading] = useState(true)
   const [sortBy, setSortBy] = useState<Mode>('noKickers')
@@ -91,7 +95,7 @@ const League = () => {
       .then((list) => {
         setSeasons(list)
         const fromUrl = typeof router.query.season === 'string' ? router.query.season : ''
-        setSelected(list.some((x) => x.season === fromUrl) ? fromUrl : list[0]?.season ?? '')
+        setSelected(fromUrl === ALL || list.some((x) => x.season === fromUrl) ? fromUrl : list[0]?.season ?? '')
       })
       .catch((e) => {
         setError(e.message)
@@ -99,6 +103,22 @@ const League = () => {
       })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router.isReady])
+
+  useEffect(() => {
+    if (selected !== ALL || seasons.length === 0) return
+    if (history) return setLoading(false)
+    let cancelled = false
+    setLoading(true)
+    setError('')
+    Promise.all(seasons.map((x) => loadRawSeason(x.leagueId)))
+      .then((raws) => !cancelled && setHistory(allTime(raws.map(toSeasonData))))
+      .catch((e) => !cancelled && setError(e.message))
+      .finally(() => !cancelled && setLoading(false))
+    return () => {
+      cancelled = true
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selected, seasons])
 
   useEffect(() => {
     const ref = seasons.find((x) => x.season === selected)
@@ -156,6 +176,9 @@ const League = () => {
         </header>
 
         <div className={s.seasons} role="tablist" aria-label="Season">
+          <button className={s.season} role="tab" aria-selected={selected === ALL} onClick={() => pick(ALL)}>
+            All time
+          </button>
           {seasons.map((x) => (
             <button key={x.season} className={s.season} role="tab" aria-selected={x.season === selected} onClick={() => pick(x.season)}>
               {x.season}
@@ -168,11 +191,21 @@ const League = () => {
         {loading && !error && (
           <div className={s.loading}>
             <span className={s.spinner} />
-            Loading {selected || 'the league'} from Sleeper
+            {selected === ALL ? 'Loading every season from Sleeper' : `Loading ${selected || 'the league'} from Sleeper`}
           </div>
         )}
 
-        {!loading && data && model && (
+        {!loading && selected === ALL && history && (
+          <AllTimeView
+            data={history}
+            onPickSeason={(season) => {
+              pick(season)
+              window.scrollTo({ top: 0 })
+            }}
+          />
+        )}
+
+        {!loading && selected !== ALL && data && model && (
           <>
             <p className={s.status}>
               {regWeeks < regTotal
