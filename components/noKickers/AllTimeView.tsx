@@ -1,4 +1,6 @@
 import type { AllTime, GameRef, ManagerSummary } from '../../helpers/noKickers/history'
+import type { KickerPickers } from '../../helpers/noKickers/kickers'
+import { KickerPickersView } from './KickerPickersView'
 import s from './noKickers.module.css'
 
 const pct = (n: number) => `${(n * 100).toFixed(1)}%`
@@ -6,7 +8,17 @@ const pts = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2))
 const plural = (n: number, one: string, many = one + 's') => `${n} ${n === 1 ? one : many}`
 const names = (ms: ManagerSummary[]) => ms.map((m) => m.manager).join(' & ')
 
-export function AllTimeView({ data, onPickSeason }: { data: AllTime; onPickSeason: (season: string) => void }) {
+export function AllTimeView({
+  data,
+  pickers,
+  pickersError,
+  onPickSeason,
+}: {
+  data: AllTime
+  pickers: KickerPickers | null
+  pickersError: string
+  onPickSeason: (season: string) => void
+}) {
   const { managers, tidbits: t, seasons } = data
   const first = seasons[seasons.length - 1]?.season
   const last = seasons[0]?.season
@@ -105,6 +117,8 @@ export function AllTimeView({ data, onPickSeason }: { data: AllTime; onPickSeaso
           </div>
         ))}
       </div>
+
+      <KickerPickersView data={pickers} error={pickersError} onPickSeason={onPickSeason} />
 
       <h2 className={s.h2} style={{ marginTop: 30 }}>
         Kicker tidbits

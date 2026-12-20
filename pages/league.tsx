@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/router'
 import Head from 'next/head'
 import { ladsLeagueId2026 } from '../config/config'
-import { listSeasons, loadRawSeason, SeasonRef } from '../helpers/noKickers/load'
+import { listSeasons, loadKickerPool, loadRawSeason, SeasonRef } from '../helpers/noKickers/load'
+import { kickerPickers, KickerPickers } from '../helpers/noKickers/kickers'
 import { compareSeason, lastRegularWeek, playBrackets, regularSeasonTable, toSeasonData } from '../helpers/noKickers/season'
 import type { ComparisonRow, Mode, SeasonData } from '../helpers/noKickers/types'
 import { StandingsTable } from '../components/noKickers/StandingsTable'
@@ -85,6 +86,8 @@ const League = () => {
   const [selected, setSelected] = useState<string>('')
   const [data, setData] = useState<SeasonData | null>(null)
   const [history, setHistory] = useState<AllTime | null>(null)
+  const [pickers, setPickers] = useState<KickerPickers | null>(null)
+  const [pickersError, setPickersError] = useState<string>('')
   const [error, setError] = useState<string>('')
   const [loading, setLoading] = useState(true)
   const [sortBy, setSortBy] = useState<Mode>('noKickers')
@@ -111,7 +114,15 @@ const League = () => {
     setLoading(true)
     setError('')
     Promise.all(seasons.map((x) => loadRawSeason(x.leagueId)))
-      .then((raws) => !cancelled && setHistory(allTime(raws.map(toSeasonData))))
+      .then((raws) => {
+        if (cancelled) return
+        const all = raws.map(toSeasonData)
+        setHistory(allTime(all))
+        // Kicker stats come from a second feed; the rest of the page shows while they load.
+        Promise.all(all.map((x) => loadKickerPool(x.leagueId, lastRegularWeek(x))))
+          .then((pools) => setPickers(kickerPickers(all, pools)))
+          .catch((e) => setPickersError(e.message))
+      })
       .catch((e) => !cancelled && setError(e.message))
       .finally(() => !cancelled && setLoading(false))
     return () => {
@@ -198,6 +209,8 @@ const League = () => {
         {!loading && selected === ALL && history && (
           <AllTimeView
             data={history}
+            pickers={pickers}
+            pickersError={pickersError}
             onPickSeason={(season) => {
               pick(season)
               window.scrollTo({ top: 0 })
