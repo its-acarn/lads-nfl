@@ -46,7 +46,13 @@ export type RawSeason = {
 
 export type Mode = 'real' | 'noKickers'
 
-export type Team = { rosterId: number; name: string; manager: string }
+export type Team = {
+  rosterId: number
+  name: string
+  manager: string
+  /** Sleeper user id: the same person across seasons, whatever their roster number. */
+  userId: string
+}
 
 export type TeamWeek = {
   rosterId: number
